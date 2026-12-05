@@ -300,7 +300,11 @@ ck_live_
 <code className="mono">
 ck_test_
 </code>
-. Test keys return sample data and use 0 credits.
+. Test keys return sample data and use 0 credits.{" "}
+<a href="/api#pricing">
+Get a free key
+</a>
+{" "}in a minute, no card needed.
 </p>
 <div className="code">
 <div className="code-label">
@@ -882,8 +886,34 @@ POST /webhooks
 <code className="mono">
 x-commuttr-signature
 </code>
-{" "}header: an HMAC-SHA256 of the raw body using your webhook secret. Check it before you trust the payload.
+{" "}header: the hex HMAC-SHA256 of the raw body, keyed with your webhook secret (the whole{" "}
+<code className="mono">
+whsec_
+</code>
+{" "}string). Check it before you trust the payload. Each delivery also carries{" "}
+<code className="mono">
+x-commuttr-event
+</code>
+,{" "}
+<code className="mono">
+x-commuttr-event-id
+</code>
+{" "}and{" "}
+<code className="mono">
+x-commuttr-timestamp
+</code>
+. To see one arrive, call{" "}
+<code className="mono">
+POST /webhooks/{"{webhook_id}"}/test
+</code>
+{" "}for a signed sample event at no cost.
 </p>
+<div className="code">
+<div className="code-label">
+Check the signature (Node.js)
+</div>
+<pre className="mono">{"const crypto = require(\"crypto\")\n\nfunction isFromCommuttr(rawBody, signature, secret) {\n  const expected = crypto.createHmac(\"sha256\", secret).update(rawBody).digest(\"hex\")\n  return signature.length === expected.length &&\n    crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(signature))\n}"}</pre>
+</div>
 <div className="code">
 <div className="code-label">
 Register a webhook

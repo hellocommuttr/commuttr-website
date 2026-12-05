@@ -7,7 +7,7 @@ import { ARTICLES_CHRONOLOGICAL, findArticle, type Article } from "./articles.ts
 export const SITE_URL = "https://commuttr.co.za"
 export const DEFAULT_IMAGE = "/favicon.png"
 
-export type PageKind = "home" | "api" | "docs" | "partner" | "privacy" | "blog" | "article"
+export type PageKind = "home" | "api" | "docs" | "partner" | "privacy" | "blog" | "article" | "welcome"
 
 export type PageMeta = {
   title: string
@@ -20,7 +20,7 @@ export type PageMeta = {
   publishedTime?: string
 }
 
-export const PAGES: Record<Exclude<PageKind, "article">, PageMeta> = {
+export const PAGES: Record<Exclude<PageKind, "article" | "welcome">, PageMeta> = {
   home: {
     title: "Commuttr: Intelligent Journey Planning for South Africa",
     description:
@@ -70,7 +70,14 @@ export function articleMeta(article: Article): PageMeta {
   }
 }
 
-const ALIASES: Record<string, Exclude<PageKind, "article">> = {
+/** Where Paystack returns a customer: not a page to list or pre-render. */
+export const WELCOME: PageMeta = {
+  title: "Your API keys | Commuttr",
+  description: "Your Commuttr Disruptions API keys.",
+  path: "/api/welcome",
+}
+
+const ALIASES: Record<string, Exclude<PageKind, "article" | "welcome">> = {
   "/": "home",
   "/api": "api",
   "/docs": "docs",
@@ -87,6 +94,7 @@ export type Route = { kind: PageKind; meta: PageMeta; article?: Article }
 /** Maps a URL path to a page. Unknown paths show the homepage. */
 export function resolveRoute(pathname: string): Route {
   const path = pathname.replace(/\.html$/, "").replace(/\/+$/, "") || "/"
+  if (path === "/api/welcome") return { kind: "welcome", meta: WELCOME }
   const blogMatch = path.match(/^\/blog\/([\w-]+)$/)
   if (blogMatch) {
     const article = findArticle(blogMatch[1])
@@ -99,7 +107,7 @@ export function resolveRoute(pathname: string): Route {
 
 /** Every canonical URL path, for pre-rendering and the sitemap. */
 export function allRoutes(): Route[] {
-  const pages = (Object.keys(PAGES) as Exclude<PageKind, "article">[]).map((kind) => ({ kind, meta: PAGES[kind] }))
+  const pages = (Object.keys(PAGES) as Exclude<PageKind, "article" | "welcome">[]).map((kind) => ({ kind, meta: PAGES[kind] }))
   const articles = ARTICLES_CHRONOLOGICAL.map((article) => ({
     kind: "article" as const,
     meta: articleMeta(article),

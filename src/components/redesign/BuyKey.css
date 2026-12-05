@@ -1,0 +1,10 @@
+/* The buy dialog: centred over a dimmed page, whatever the page's reset does to margins. */
+.cm-buy {
+  position: fixed;
+  inset: 0;
+}
+
+.cm-buy::backdrop {
+  background: rgba(22, 20, 20, 0.45);
+  backdrop-filter: blur(2px);
+}

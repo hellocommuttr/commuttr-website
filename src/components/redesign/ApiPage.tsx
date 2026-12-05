@@ -2,6 +2,7 @@
 import * as React from "react"
 import wordmarkDark from "@/assets/redesign/wordmark-dark.png"
 import "./ApiPage.css"
+import { BuyButton } from "./BuyKey"
 
 // Evaluated when the page loads, so the footer always shows the current year.
 const YEAR = new Date().getFullYear()
@@ -52,8 +53,8 @@ FAQ
 Commuttr home
 </a>
 {" "}
-<a href="mailto:hello@commuttr.co.za?subject=Commuttr%20API%20access" style={{ padding: "13px 18px", borderRadius: "999px", background: "#FF4A0A", color: "#FFFFFF", fontSize: "14px", fontWeight: "500" }}>
-Request API access →
+<a href="#pricing" style={{ padding: "13px 18px", borderRadius: "999px", background: "#FF4A0A", color: "#FFFFFF", fontSize: "14px", fontWeight: "500" }}>
+Get API access →
 </a>
 </div>
 <button type="button" className="nav-burger" aria-label="Open menu" aria-expanded={menuExpanded} onClick={openMenu} style={{ display: "none", width: "48px", height: "48px", border: "0", borderRadius: "50%", background: "transparent", color: "#161414", cursor: "pointer", placeItems: "center", boxShadow: "none" }}>
@@ -107,8 +108,8 @@ FAQ
 Commuttr home
 </a>
 </nav>
-<a href="mailto:hello@commuttr.co.za?subject=Commuttr%20API%20access" style={{ margin: "auto 8px 8px", padding: "18px", borderRadius: "999px", background: "#FF4A0A", color: "#FFFFFF", textAlign: "center", fontSize: "16px", fontWeight: "500" }}>
-Request API access →
+<a href="#pricing" onClick={closeMenu} style={{ margin: "auto 8px 8px", padding: "18px", borderRadius: "999px", background: "#FF4A0A", color: "#FFFFFF", textAlign: "center", fontSize: "16px", fontWeight: "500" }}>
+Get API access →
 </a>
 </div>
 </>
@@ -333,9 +334,9 @@ Test mode at 0 credits
 Personal and non-commercial use
 </li>
 </ul>
-<a href="mailto:hello@commuttr.co.za?subject=Commuttr%20API%3A%20Developer%20key" style={{ marginTop: "auto", padding: "14px", borderRadius: "999px", background: "#161414", color: "#FFFFFF", textAlign: "center", fontSize: "15px", fontWeight: "500" }}>
+<BuyButton plan="developer" fallbackHref="mailto:hello@commuttr.co.za?subject=Commuttr%20API%3A%20Developer%20key" style={{ marginTop: "auto", padding: "14px", borderRadius: "999px", background: "#161414", color: "#FFFFFF", textAlign: "center", fontSize: "15px", fontWeight: "500" }}>
 Get a free key
-</a>
+</BuyButton>
 </div>
 <div className="card tier" style={{ padding: "28px", display: "flex", flexDirection: "column", gap: "14px" }}>
 <h3 style={{ fontSize: "22px", letterSpacing: "-0.03em" }}>
@@ -384,9 +385,9 @@ Webhook alerts
 Internal business use
 </li>
 </ul>
-<a href="mailto:hello@commuttr.co.za?subject=Commuttr%20API%3A%20Professional" style={{ marginTop: "auto", padding: "14px", borderRadius: "999px", background: "#161414", color: "#FFFFFF", textAlign: "center", fontSize: "15px", fontWeight: "500" }}>
+<BuyButton plan="professional" fallbackHref="mailto:hello@commuttr.co.za?subject=Commuttr%20API%3A%20Professional" style={{ marginTop: "auto", padding: "14px", borderRadius: "999px", background: "#161414", color: "#FFFFFF", textAlign: "center", fontSize: "15px", fontWeight: "500" }}>
 Get Professional
-</a>
+</BuyButton>
 </div>
 <div className="tier" style={{ padding: "28px", borderRadius: "24px", background: "#161414", color: "#FAF4EE", display: "flex", flexDirection: "column", gap: "14px", boxShadow: "0 0 0 2px #FF4A0A" }}>
 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "12px" }}>
@@ -448,9 +449,9 @@ Severity filters and commute impact
 Email support
 </li>
 </ul>
-<a href="mailto:hello@commuttr.co.za?subject=Commuttr%20API%3A%20Business" style={{ marginTop: "auto", padding: "14px", borderRadius: "999px", background: "#FF4A0A", color: "#FFFFFF", textAlign: "center", fontSize: "15px", fontWeight: "500" }}>
+<BuyButton plan="business" fallbackHref="mailto:hello@commuttr.co.za?subject=Commuttr%20API%3A%20Business" style={{ marginTop: "auto", padding: "14px", borderRadius: "999px", background: "#FF4A0A", color: "#FFFFFF", textAlign: "center", fontSize: "15px", fontWeight: "500" }}>
 Get Business
-</a>
+</BuyButton>
 </div>
 <div className="card tier" style={{ padding: "28px", display: "flex", flexDirection: "column", gap: "14px" }}>
 <h3 style={{ fontSize: "22px", letterSpacing: "-0.03em" }}>

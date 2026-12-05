@@ -3,6 +3,7 @@ import * as React from "react"
 import { HomePage } from "@/components/redesign/HomePage"
 import { ApiPage } from "@/components/redesign/ApiPage"
 import { DocsPage } from "@/components/redesign/DocsPage"
+import { WelcomePage } from "@/components/redesign/WelcomePage"
 import { PartnerPage } from "@/components/pages/PartnerPage"
 import { PrivacyPage } from "@/components/pages/PrivacyPage"
 import { BlogPage } from "@/components/pages/BlogPage"
@@ -62,6 +63,8 @@ export default function App() {
       return <ApiPage />
     case "docs":
       return <DocsPage />
+    case "welcome":
+      return <WelcomePage />
     case "partner":
       return <PartnerPage />
     case "privacy":
