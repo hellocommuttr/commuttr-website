@@ -224,7 +224,7 @@ const ARTICLES: Article[] = [
   },
   {
     slug: "commuttr-joins-terrafoundry-cohort-2",
-    date: "2026-11-12",
+    date: "2026-10-01",
     title: "Commuttr selected for TerraFoundry Cohort 2 by French South African Tech Labs",
     description:
       "Commuttr is one of 20 Western Cape ventures in TerraFoundry Cohort 2, the climate-tech programme delivered by French South African Tech Labs and funded by the Western Cape Government.",
@@ -239,7 +239,7 @@ const ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "On 12 November 2026, FSAT Labs introduced Commuttr and the Commuttr team as part of the cohort. Commuttr joins 20 ventures selected from across the Western Cape, including DAS/Africa, GreenLeap, Powertime, CarbonLedger, GABA, ReSurfify, BAOM, Agririgo and Just Grow.",
+        text: "On 1 October 2026, Commuttr was accepted into the cohort, one of 20 ventures selected from across the Western Cape, including DAS/Africa, GreenLeap, Powertime, CarbonLedger, GABA, ReSurfify, BAOM, Agririgo and Just Grow.",
       },
       { type: "h2", text: "Why a journey planner belongs in climate tech" },
       {
@@ -253,7 +253,7 @@ const ARTICLES: Article[] = [
       { type: "h2", text: "What comes next" },
       {
         type: "p",
-        text: "The cohort pitches to a jury at the **TerraFoundry Cohort 2 Demo Day on 18 November 2026**. Five ventures will be chosen to go on to the accelerator phase and pitch at a Grand Summit later in the year.",
+        text: "The programme opens with a founders bootcamp at the end of October, and the cohort then pitches to a jury at the **TerraFoundry Cohort 2 Demo Day on 18 November 2026**. Five ventures will be chosen to go on to the accelerator phase and pitch at a Grand Summit later in the year.",
       },
       {
         type: "p",
@@ -302,6 +302,55 @@ const ARTICLES: Article[] = [
       {
         type: "p",
         text: "Congratulations to BAOM, DAS/Africa, ReSurfify and Just Grow, and to every founder in Cohort 2. Thank you to the jury, French South African Tech Labs and the Western Cape Government.",
+      },
+    ],
+  },
+  {
+    slug: "commuttr-africarena-rise-founders-week",
+    date: "2026-11-28",
+    title: "The road to AfricArena: Commuttr's Rise Founders week in Cape Town",
+    description:
+      "Before pitching at the AfricArena Rise Summit, the Commuttr team spent a week with the other selected startups: a bootcamp at Monkey Valley, padel with investors and an evening at the V&A Waterfront.",
+    image: "/blog/africarena-rise-week.jpg",
+    imageAlt: "Aerial view of Cape Town, Table Mountain and the V&A Waterfront, from the AfricArena Rise Founders Programme",
+    imageCredit: "AfricArena",
+    imageFocus: "50% 45%",
+    tags: ["Events", "AfricArena", "TerraFoundry"],
+    body: [
+      {
+        type: "p",
+        text: "Being named in the TerraFoundry top five came with a place at the [AfricArena](https://africarena.com) Grand Summit, and the summit came with a week of build-up. From 28 November to 2 December 2026, the Commuttr team joined the **AfricArena Rise Founders Programme**: five days for the 20 startups selected to pitch at the Rise Summit.",
+      },
+      { type: "h2", text: "Back to Monkey Valley" },
+      {
+        type: "p",
+        text: "The week opened where TerraFoundry's bootcamp had a month earlier: **Monkey Valley in Noordhoek**, above the beach on the Atlantic side of the peninsula. The AfricArise Founders Bootcamp ran over Saturday and Sunday and went deeper than the pitch itself.",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Day one: your story, your pitch, your diligence.** The narrative behind a pitch on the road to Series A, what happens after an investor says \"send me more\", and a pitch clinic in Rise format with feedback from every table. The day ended with a founders dinner, a speaker at every table.",
+          "**Day two: growth, Series A and the rehearsal.** Raising and operating towards Series A, a hands-on workshop on data rooms and due diligence, and what technical due diligence looks for when you build in the cloud.",
+          "**A founders lunch to close,** with the founders of the Scale Summit joining the cohort: about 35 founders around one table.",
+        ],
+      },
+      { type: "h2", text: "Padel and an evening at the V&A" },
+      {
+        type: "p",
+        text: "Monday was a free day to rest and work in the weekend's fixes. On Tuesday the week turned social: an afternoon padel tournament, **Founders vs Funders**, put founders and investors on the same court, with 60 to 70 players across the draw.",
+      },
+      {
+        type: "p",
+        text: "In the evening the week moved to the **V&A Waterfront**, with the founders, investors and partners in town for the summit in one room. It was the point of the whole programme: the people we met on the court and over dinner were the people in the room when we pitched the next day.",
+      },
+      { type: "h2", text: "Ready for Wednesday" },
+      {
+        type: "p",
+        text: "By Wednesday the deck had been rehearsed, questioned and reworked, and the room was full of faces we already knew. Read how the pitch went in [Commuttr represents TerraFoundry at AfricArena in Cape Town](/blog/commuttr-pitches-at-africarena-cape-town).",
+      },
+      {
+        type: "p",
+        text: "Thank you to AfricArena, AfricArise and French South African Tech Labs for a week that was as much fun as it was useful.",
       },
     ],
   },
