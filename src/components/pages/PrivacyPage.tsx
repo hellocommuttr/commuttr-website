@@ -33,7 +33,7 @@ export function PrivacyPage() {
               1. Introduction
             </h2>
             <p className="mt-3">
-              Commuttr (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) is committed to protecting your personal information and respecting your privacy. This Privacy Policy outlines how we collect, use, store, and safeguard information provided by visitors to the Commuttr website and by people using the Commuttr app, on Android and in a browser at app.commuttr.co.za.
+              Commuttr is a product of Payb4 (Pty) Ltd (registration number 2025/858120/07), Cape Town, South Africa, which is the responsible party for your personal information. Commuttr (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) is committed to protecting your personal information and respecting your privacy. This Privacy Policy outlines how we collect, use, store, and safeguard information provided by visitors to the Commuttr website and by people using the Commuttr app, on Android and in a browser at app.commuttr.co.za.
             </p>
           </section>
 
