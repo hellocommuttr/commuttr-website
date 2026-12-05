@@ -1,0 +1,38 @@
+/* Redesign styles (from the Main.dc.html design). Scoped to .cm-home. */
+.cm-home{margin:0;background:#FAF4EE}
+.cm-home, .cm-home *{box-sizing:border-box}
+.cm-home a{color:inherit;text-decoration:none}
+.cm-home a:hover{opacity:.82}
+.cm-home h1, .cm-home h2, .cm-home h3{font-family:'Plus Jakarta Sans',Lexend,sans-serif;font-weight:500;margin:0}
+.cm-home .j{font-family:'Plus Jakarta Sans',Lexend,sans-serif}
+.cm-home .card{background:#FFFFFF;border-radius:24px}
+.cm-home a[style*="999px"], .cm-home button{box-shadow:inset 0 1px 0 rgba(255,255,255,.1), inset 0 0 0 1px rgba(255,255,255,.08), 0 1px 2px rgba(0,0,0,.25)}
+.cm-home .phone{border:9px solid #161414;border-radius:44px;overflow:hidden;background:#161414;box-shadow:0 2px 4px rgba(0,0,0,.2),0 40px 80px -24px rgba(0,0,0,.55)}
+.cm-home .phone img{display:block;width:100%;height:auto}
+.cm-home .rail::-webkit-scrollbar{display:none}
+.cm-home summary{cursor:pointer;list-style:none}
+.cm-home summary::-webkit-details-marker{display:none}
+.cm-home details[open] .plus{transform:rotate(45deg)}
+@keyframes cmMarquee{to{transform:translateX(calc(-50% - 8px))}}
+.cm-home .marquee{animation:cmMarquee 36s linear infinite}
+.cm-home .marquee:hover{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){.cm-home .marquee{animation:none}
+}
+@media (max-width: 1024px){.cm-home .nav-links, .cm-home .nav-cta{display:none !important}
+.cm-home .nav-burger{display:grid !important}
+}
+@media (max-width: 760px){.cm-home section[style*="96px"]{padding-top:64px !important;padding-bottom:64px !important}
+.cm-home .hero{padding-top:56px !important;border-radius:24px !important}
+.cm-home .hero h1{font-size:40px !important}
+.cm-home .hero-phones{gap:12px !important;margin-top:48px !important}
+.cm-home .hero-phones .phone{width:54% !important;border-width:6px !important;border-radius:30px !important;margin-bottom:-90px !important}
+.cm-home .hero-phones .phone + .phone{width:44% !important;margin-bottom:-140px !important}
+.cm-home .strip{font-size:15px !important;gap:6px 14px !important;padding:18px 16px !important}
+.cm-home .band{padding:12px !important;border-radius:24px !important}
+.cm-home .stage{padding:48px 20px !important;border-radius:24px !important}
+.cm-home .panel{padding:28px 22px !important}
+.cm-home .cta{padding:72px 20px !important;border-radius:24px !important}
+.cm-home .card[style*="padding: 32px"]{padding:24px !important}
+
+}
+

@@ -1,18 +1,9 @@
 import * as React from "react"
 
 import { Nav } from "@/components/sections/Nav"
-import { Hero } from "@/components/sections/Hero"
-import { Problem } from "@/components/sections/Problem"
-import { Products } from "@/components/sections/Products"
-import { AppShowcase } from "@/components/sections/AppShowcase"
-import { HowItWorks } from "@/components/sections/HowItWorks"
-import { Principles } from "@/components/sections/Principles"
-import { Audiences } from "@/components/sections/Audiences"
-import { Roadmap } from "@/components/sections/Roadmap"
-import { Ecosystem } from "@/components/sections/Ecosystem"
-import { Team } from "@/components/sections/Team"
-import { Faq } from "@/components/sections/Faq"
-import { Waitlist } from "@/components/sections/Waitlist"
+import { HomePage } from "@/components/redesign/HomePage"
+import { ApiPage } from "@/components/redesign/ApiPage"
+import { DocsPage } from "@/components/redesign/DocsPage"
 import { PartnerPage } from "@/components/pages/PartnerPage"
 import { PrivacyPage } from "@/components/pages/PrivacyPage"
 import { Footer } from "@/components/sections/Footer"
@@ -30,6 +21,20 @@ const PARTNER_META = {
   description:
     "Partner with Commuttr to help build South Africa's intelligent journey planning platform for commuters, transport operators, and institutions.",
   path: "/partner",
+}
+
+const API_META = {
+  title: "Disruptions API: Packages and Pricing | Commuttr",
+  description:
+    "Operator releases and rider reports for Metrorail, MyCiTi and Golden Arrow in one disruption feed. Webhook alerts, fair credit-based pricing and enterprise plans priced by site.",
+  path: "/api",
+}
+
+const DOCS_META = {
+  title: "API Docs | Commuttr",
+  description:
+    "Reference documentation for the Commuttr Disruptions API: authentication, credits and rate limits, webhooks, incident statuses and endpoints.",
+  path: "/docs",
 }
 
 const PRIVACY_META = {
@@ -59,9 +64,22 @@ export default function App() {
     path === "/privacy" ||
     path === "/privacy-policy"
 
+  const isApiPage = path === "/api" || path === "/api/"
+  const isDocsPage = path === "/docs" || path === "/docs/"
+
   React.useEffect(() => {
-    setPageMeta(isPartnerPage ? PARTNER_META : isPrivacyPage ? PRIVACY_META : HOME_META)
-  }, [isPartnerPage, isPrivacyPage])
+    setPageMeta(
+      isPartnerPage
+        ? PARTNER_META
+        : isPrivacyPage
+          ? PRIVACY_META
+          : isApiPage
+            ? API_META
+            : isDocsPage
+              ? DOCS_META
+              : HOME_META,
+    )
+  }, [isPartnerPage, isPrivacyPage, isApiPage, isDocsPage])
 
   React.useEffect(() => {
     const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag
@@ -73,31 +91,15 @@ export default function App() {
     })
   }, [path])
 
+  // The redesigned pages bring their own navigation and footer.
+  if (isApiPage) return <ApiPage />
+  if (isDocsPage) return <DocsPage />
+  if (!isPartnerPage && !isPrivacyPage) return <HomePage />
+
   return (
     <div className="relative min-h-screen bg-ink">
       <Nav />
-      <main>
-        {isPartnerPage ? (
-          <PartnerPage />
-        ) : isPrivacyPage ? (
-          <PrivacyPage />
-        ) : (
-          <>
-            <Hero />
-            <Problem />
-            <Products />
-            <AppShowcase />
-            <HowItWorks />
-            <Principles />
-            <Audiences />
-            <Roadmap />
-            <Ecosystem />
-            <Team />
-            <Faq />
-            <Waitlist />
-          </>
-        )}
-      </main>
+      <main>{isPartnerPage ? <PartnerPage /> : <PrivacyPage />}</main>
       <Footer />
     </div>
   )

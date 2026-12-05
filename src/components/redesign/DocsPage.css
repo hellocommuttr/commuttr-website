@@ -1,0 +1,51 @@
+/* Redesign styles (from the Docs.dc.html design). Scoped to .cm-docs. */
+.cm-docs{margin:0;background:#FAF4EE}
+.cm-docs, .cm-docs *{box-sizing:border-box}
+.cm-docs a{color:inherit;text-decoration:none}
+.cm-docs a:hover{opacity:.82}
+.cm-docs h1, .cm-docs h2, .cm-docs h3{font-family:'Plus Jakarta Sans',Lexend,sans-serif;font-weight:500;margin:0}
+.cm-docs .j{font-family:'Plus Jakarta Sans',Lexend,sans-serif}
+.cm-docs a[style*="999px"], .cm-docs button{box-shadow:inset 0 1px 0 rgba(255,255,255,.1), inset 0 0 0 1px rgba(255,255,255,.08), 0 1px 2px rgba(0,0,0,.25)}
+.cm-docs .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+.cm-docs .side{flex:0 0 248px;padding:8px 0}
+.cm-docs .side a{display:block;padding:7px 12px;border-radius:10px;font-size:14px;color:#4A4441}
+.cm-docs .side a.mono{font-size:12.5px}
+.cm-docs .side a:hover{background:#F4EDE5;opacity:1}
+.cm-docs .side-h{margin:24px 12px 6px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#8A817D}
+.cm-docs .side-h:first-child{margin-top:0}
+.cm-docs .content{flex:1 1 560px;min-width:0;max-width:860px}
+.cm-docs .doc{padding:0 0 56px;margin-bottom:56px;border-bottom:1px solid #E8DFD6;scroll-margin-top:110px}
+.cm-docs .doc h2{font-size:clamp(26px,2.4vw,34px);line-height:1.15;letter-spacing:-.035em;margin-bottom:18px}
+.cm-docs .doc p, .cm-docs .ep p{font-size:16px;line-height:1.65;color:#3D3836;margin:0 0 16px}
+.cm-docs .eyebrow{font-size:12.5px !important;font-weight:500;letter-spacing:.08em;color:#B83300 !important;margin:0 0 12px !important}
+.cm-docs code.mono{font-size:.86em;padding:2px 6px;border-radius:6px;background:#F4EDE5;color:#161414;white-space:nowrap}
+.cm-docs .code{margin:0 0 18px;border-radius:16px;background:#161414;overflow:hidden}
+.cm-docs .code-label{padding:10px 18px;font-size:12px;color:rgba(250,244,238,.55);border-bottom:1px solid rgba(250,244,238,.08)}
+.cm-docs .code pre{margin:0;padding:18px;overflow-x:auto;font-size:13px;line-height:1.7;color:rgba(250,244,238,.9)}
+.cm-docs .tbl{margin:0 0 18px;background:#FFFFFF;border-radius:16px;overflow-x:auto}
+.cm-docs .tbl table{width:100%;min-width:480px;border-collapse:collapse;font-size:14.5px}
+.cm-docs .tbl th{text-align:left;padding:13px 18px;font-size:12.5px;font-weight:500;color:#665F5C}
+.cm-docs .tbl td{padding:13px 18px;border-top:1px solid #E8DFD6;vertical-align:top;line-height:1.5}
+.cm-docs .note{margin:0 0 18px;padding:16px 18px;border-radius:16px;background:#FFE3D6;font-size:15px;line-height:1.6;color:#3D2A22}
+.cm-docs .link{color:#B83300;font-weight:500}
+.cm-docs .ep{margin:0 0 32px;padding:28px;border-radius:24px;background:#FFFFFF;scroll-margin-top:110px}
+.cm-docs .ep .code, .cm-docs .ep .tbl{border-radius:14px}
+.cm-docs .ep .tbl{box-shadow:inset 0 0 0 1px #E8DFD6}
+.cm-docs .ep-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:14px}
+.cm-docs .ep-path{font-size:17px;font-weight:500}
+.cm-docs .ep-cost{margin-left:auto;font-size:13px;font-weight:500;color:#665F5C}
+.cm-docs .badge{padding:4px 10px;border-radius:8px;font-size:12px;font-weight:600;letter-spacing:.04em}
+.cm-docs .badge.get{background:#FFE3D6;color:#B83300}
+.cm-docs .badge.post{background:#161414;color:#FAF4EE}
+.cm-docs .mob{padding:18px 0;border-bottom:1px solid #E8DFD6;font-size:26px;font-weight:500;letter-spacing:-.03em}
+@media (max-width: 1024px){.cm-docs .nav-links, .cm-docs .nav-cta{display:none !important}
+.cm-docs .nav-burger{display:grid !important}
+}
+@media (max-width: 860px){.cm-docs .side{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:4px;padding:16px;border-radius:20px;background:#FFFFFF}
+.cm-docs .side-h{flex:1 1 100%;margin:12px 4px 2px}
+.cm-docs .side-h:first-child{margin-top:0}
+.cm-docs .side a{padding:6px 10px;background:#F4EDE5}
+.cm-docs .ep{padding:20px}
+.cm-docs .stage{padding:56px 20px !important;border-radius:24px !important}
+}
+
