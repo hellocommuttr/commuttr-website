@@ -132,7 +132,7 @@ function articleCardHtml(a: Article): string {
 /** Readable page content for crawlers. React replaces it when the app starts. */
 function bodyHtml(route: Route, base: string): string {
   if (route.kind === "blog") {
-    return `<main class="prerender"><h1>Commuttr Blog: News and milestones</h1><ol>${ARTICLES_CHRONOLOGICAL.map(articleCardHtml).join("")}</ol></main>`
+    return `<main class="prerender"><h1>Commuttr Blog: News and milestones</h1><ol>${[...ARTICLES_CHRONOLOGICAL].reverse().map(articleCardHtml).join("")}</ol></main>`
   }
   if (route.kind === "article" && route.article) {
     const a = route.article
