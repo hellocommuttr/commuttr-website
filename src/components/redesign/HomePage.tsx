@@ -5,6 +5,7 @@ import logoMicrosoft from "@/assets/redesign/supporter-microsoft-for-startups.we
 import logoSiliconOverdrive from "@/assets/redesign/supporter-silicon-overdrive.png"
 import screenHome from "@/assets/redesign/screen-home.jpg"
 import screenJourneys from "@/assets/redesign/screen-journeys.jpg"
+import screenRoutes from "@/assets/redesign/screen-routes.jpg"
 import wordmarkLight from "@/assets/redesign/wordmark-light.png"
 import "./HomePage.css"
 import { SiteFooter, SiteNav } from "./SiteChrome"
@@ -246,7 +247,7 @@ Routes, fares, schedules and service changes are spread across disconnected sour
 <div className="card" style={{ padding: "12px 12px 28px" }}>
 <div style={{ height: "260px", borderRadius: "16px", background: "#FAF4EE", overflow: "hidden", display: "flex", justifyContent: "center", alignItems: "flex-start", paddingTop: "28px" }}>
 <div className="phone" style={{ width: "190px", borderWidth: "7px", borderRadius: "34px" }}>
-<img src={screenHome} alt="Recommended routes, fastest and cheapest" />
+<img src={screenRoutes} alt="Recommended routes from Kraaifontein to Cape Town on Metrorail" />
 </div>
 </div>
 <h3 style={{ margin: "24px 16px 8px", fontSize: "22px", letterSpacing: "-0.02em" }}>
@@ -382,7 +383,7 @@ Plan your commute
 </span>
 <div style={{ display: "flex", justifyContent: "center", paddingTop: "72px" }}>
 <div className="phone" style={{ width: "250px" }}>
-<img src={screenHome} alt="Home screen with recommended routes from My location to Cape Town" />
+<img src={screenHome} alt="Commuttr home screen: a map of Cape Town, the Where to? search and the live disruption alert" />
 </div>
 </div>
 </div>
@@ -463,7 +464,7 @@ Services affected by Festive Lights road closures, 29 Nov 2026
 Journeys with a change
 </span>
 <div className="phone" style={{ width: "250px", alignSelf: "flex-start", borderColor: "#2E2A28" }}>
-<img src={screenJourneys} alt="A Metrorail and MyCiTi journey with one change" />
+<img src={screenJourneys} alt="A Metrorail and MyCiTi journey from Kraaifontein with one change at Cape Town" />
 </div>
 </div>
 </div>
