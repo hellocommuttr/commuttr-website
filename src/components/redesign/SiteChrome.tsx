@@ -55,6 +55,10 @@ API
 <a href="/#faq">
 FAQ
 </a>
+{" "}
+<a href="/blog">
+Blog
+</a>
 </div>
 <div className="nav-cta" style={{ display: "flex", alignItems: "center", gap: "4px" }}>
 <a href="/partner" style={{ padding: "12px 16px", fontSize: "14px", fontWeight: "500", color: "#665F5C" }}>
@@ -117,6 +121,10 @@ API packages
 FAQ
 </a>
 {" "}
+<a href="/blog" className="j" style={{ padding: "18px 0", borderBottom: "1px solid #E8DFD6", fontSize: "26px", fontWeight: "500", letterSpacing: "-0.03em" }}>
+Blog
+</a>
+{" "}
 <a href="/partner" onClick={closeMenu} className="j" style={{ padding: "18px 0", borderBottom: "1px solid #E8DFD6", fontSize: "26px", fontWeight: "500", letterSpacing: "-0.03em" }}>
 Partner with us
 </a>
@@ -165,6 +173,9 @@ Disruptions API
 </a>
 <a href="/docs">
 API docs
+</a>
+<a href="/blog">
+Blog
 </a>
 <a href="/partner">
 Partner with us

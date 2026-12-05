@@ -1,0 +1,109 @@
+/**
+ * Every page's path, title and description. Plain data, shared by the app's
+ * router and the build-time pre-renderer in vite.config.ts.
+ */
+import { ARTICLES_CHRONOLOGICAL, findArticle, type Article } from "./articles.ts"
+
+export const SITE_URL = "https://commuttr.co.za"
+export const DEFAULT_IMAGE = "/favicon.png"
+
+export type PageKind = "home" | "api" | "docs" | "partner" | "privacy" | "blog" | "article"
+
+export type PageMeta = {
+  title: string
+  description: string
+  /** Canonical path, e.g. "/" or "/blog/some-article". */
+  path: string
+  /** Site-relative image path for social previews. */
+  image?: string
+  type?: "website" | "article"
+  publishedTime?: string
+}
+
+export const PAGES: Record<Exclude<PageKind, "article">, PageMeta> = {
+  home: {
+    title: "Commuttr: Intelligent Journey Planning for South Africa",
+    description:
+      "Commuttr helps South African commuters discover routes, compare transport options, estimate fares, and navigate public transport with confidence.",
+    path: "/",
+  },
+  api: {
+    title: "Disruptions API: Packages and Pricing | Commuttr",
+    description:
+      "Operator releases and rider reports for Metrorail, MyCiTi and Golden Arrow in one disruption feed. Webhook alerts, fair credit-based pricing and enterprise plans priced by site.",
+    path: "/api",
+  },
+  docs: {
+    title: "API Docs | Commuttr",
+    description:
+      "Reference documentation for the Commuttr Disruptions API: authentication, credits and rate limits, webhooks, incident statuses and endpoints.",
+    path: "/docs",
+  },
+  partner: {
+    title: "Partner With Us | Commuttr",
+    description:
+      "Partner with Commuttr to help build South Africa's intelligent journey planning platform for commuters, transport operators, and institutions.",
+    path: "/partner",
+  },
+  privacy: {
+    title: "Privacy Policy | Commuttr",
+    description:
+      "Read how Commuttr collects, uses, and protects the personal information of website visitors and commuters, in line with South Africa's POPIA.",
+    path: "/privacy",
+  },
+  blog: {
+    title: "Blog: News and Milestones | Commuttr",
+    description:
+      "News from Commuttr and its founders Leseli Morakile and Mukhethwa Ravele: launches, TerraFoundry, AfricArena, media features and recognition.",
+    path: "/blog",
+  },
+}
+
+export function articleMeta(article: Article): PageMeta {
+  return {
+    title: `${article.title} | Commuttr`,
+    description: article.description,
+    path: `/blog/${article.slug}`,
+    image: article.image,
+    type: "article",
+    publishedTime: article.date,
+  }
+}
+
+const ALIASES: Record<string, Exclude<PageKind, "article">> = {
+  "/": "home",
+  "/api": "api",
+  "/docs": "docs",
+  "/partner": "partner",
+  "/contact": "partner",
+  "/partner-with-us": "partner",
+  "/privacy": "privacy",
+  "/privacy-policy": "privacy",
+  "/blog": "blog",
+}
+
+export type Route = { kind: PageKind; meta: PageMeta; article?: Article }
+
+/** Maps a URL path to a page. Unknown paths show the homepage. */
+export function resolveRoute(pathname: string): Route {
+  const path = pathname.replace(/\.html$/, "").replace(/\/+$/, "") || "/"
+  const blogMatch = path.match(/^\/blog\/([\w-]+)$/)
+  if (blogMatch) {
+    const article = findArticle(blogMatch[1])
+    if (article) return { kind: "article", meta: articleMeta(article), article }
+    return { kind: "blog", meta: PAGES.blog }
+  }
+  const kind = ALIASES[path] ?? "home"
+  return { kind, meta: PAGES[kind] }
+}
+
+/** Every canonical URL path, for pre-rendering and the sitemap. */
+export function allRoutes(): Route[] {
+  const pages = (Object.keys(PAGES) as Exclude<PageKind, "article">[]).map((kind) => ({ kind, meta: PAGES[kind] }))
+  const articles = ARTICLES_CHRONOLOGICAL.map((article) => ({
+    kind: "article" as const,
+    meta: articleMeta(article),
+    article,
+  }))
+  return [...pages, ...articles]
+}

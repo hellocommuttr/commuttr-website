@@ -5,43 +5,11 @@ import { ApiPage } from "@/components/redesign/ApiPage"
 import { DocsPage } from "@/components/redesign/DocsPage"
 import { PartnerPage } from "@/components/pages/PartnerPage"
 import { PrivacyPage } from "@/components/pages/PrivacyPage"
+import { BlogPage } from "@/components/pages/BlogPage"
+import { ArticlePage } from "@/components/pages/ArticlePage"
+import { resolveRoute } from "@/data/routes"
 import { setPageMeta } from "@/lib/seo"
 import { installClickTracking } from "@/lib/analytics"
-
-const HOME_META = {
-  title: "Commuttr: Intelligent Journey Planning for South Africa",
-  description:
-    "Commuttr helps South African commuters discover routes, compare transport options, estimate fares, and navigate public transport with confidence.",
-  path: "/",
-}
-
-const PARTNER_META = {
-  title: "Partner With Us | Commuttr",
-  description:
-    "Partner with Commuttr to help build South Africa's intelligent journey planning platform for commuters, transport operators, and institutions.",
-  path: "/partner",
-}
-
-const API_META = {
-  title: "Disruptions API: Packages and Pricing | Commuttr",
-  description:
-    "Operator releases and rider reports for Metrorail, MyCiTi and Golden Arrow in one disruption feed. Webhook alerts, fair credit-based pricing and enterprise plans priced by site.",
-  path: "/api",
-}
-
-const DOCS_META = {
-  title: "API Docs | Commuttr",
-  description:
-    "Reference documentation for the Commuttr Disruptions API: authentication, credits and rate limits, webhooks, incident statuses and endpoints.",
-  path: "/docs",
-}
-
-const PRIVACY_META = {
-  title: "Privacy Policy | Commuttr",
-  description:
-    "Read how Commuttr collects, uses, and protects the personal information of website visitors and commuters, in line with South Africa's POPIA.",
-  path: "/privacy",
-}
 
 export default function App() {
   const [path, setPath] = React.useState(() => window.location.pathname)
@@ -54,31 +22,11 @@ export default function App() {
     return () => window.removeEventListener("popstate", onLocationChange)
   }, [])
 
-  const isPartnerPage =
-    path === "/partner" ||
-    path === "/contact" ||
-    path === "/partner-with-us"
-
-  const isPrivacyPage =
-    path === "/privacy" ||
-    path === "/privacy-policy"
-
-  const isApiPage = path === "/api" || path === "/api/"
-  const isDocsPage = path === "/docs" || path === "/docs/"
+  const route = resolveRoute(path)
 
   React.useEffect(() => {
-    setPageMeta(
-      isPartnerPage
-        ? PARTNER_META
-        : isPrivacyPage
-          ? PRIVACY_META
-          : isApiPage
-            ? API_META
-            : isDocsPage
-              ? DOCS_META
-              : HOME_META,
-    )
-  }, [isPartnerPage, isPrivacyPage, isApiPage, isDocsPage])
+    setPageMeta(route.meta)
+  }, [route.meta])
 
   React.useEffect(() => {
     const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag
@@ -109,9 +57,20 @@ export default function App() {
   }, [])
 
   // Every page brings the shared navigation and footer itself.
-  if (isApiPage) return <ApiPage />
-  if (isDocsPage) return <DocsPage />
-  if (isPartnerPage) return <PartnerPage />
-  if (isPrivacyPage) return <PrivacyPage />
-  return <HomePage />
+  switch (route.kind) {
+    case "api":
+      return <ApiPage />
+    case "docs":
+      return <DocsPage />
+    case "partner":
+      return <PartnerPage />
+    case "privacy":
+      return <PrivacyPage />
+    case "blog":
+      return <BlogPage />
+    case "article":
+      return route.article ? <ArticlePage article={route.article} /> : <BlogPage />
+    default:
+      return <HomePage />
+  }
 }
