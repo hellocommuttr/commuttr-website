@@ -2,6 +2,7 @@
 import * as React from "react"
 import wordmarkDark from "@/assets/redesign/wordmark-dark.png"
 import "./DocsPage.css"
+import { BuyButton } from "./BuyKey"
 
 // Evaluated when the page loads, so the footer always shows the current year.
 const YEAR = new Date().getFullYear()
@@ -46,9 +47,9 @@ Errors
 Commuttr home
 </a>
 {" "}
-<a href="mailto:hello@commuttr.co.za?subject=Commuttr%20API%3A%20Developer%20key" style={{ padding: "13px 18px", borderRadius: "999px", background: "#FF4A0A", color: "#FFFFFF", fontSize: "14px", fontWeight: "500" }}>
+<BuyButton plan="developer" fallbackHref="mailto:hello@commuttr.co.za?subject=Commuttr%20API%3A%20Developer%20key" style={{ padding: "13px 18px", borderRadius: "999px", background: "#FF4A0A", color: "#FFFFFF", fontSize: "14px", fontWeight: "500" }}>
 Get a free key →
-</a>
+</BuyButton>
 </div>
 <button type="button" className="nav-burger" aria-label="Open menu" aria-expanded={menuExpanded} onClick={openMenu} style={{ display: "none", width: "48px", height: "48px", border: "0", borderRadius: "50%", background: "transparent", color: "#161414", cursor: "pointer", placeItems: "center", boxShadow: "none" }}>
 <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -101,9 +102,9 @@ Pricing
 Commuttr home
 </a>
 </nav>
-<a href="mailto:hello@commuttr.co.za?subject=Commuttr%20API%3A%20Developer%20key" style={{ margin: "auto 8px 8px", padding: "18px", borderRadius: "999px", background: "#FF4A0A", color: "#FFFFFF", textAlign: "center", fontSize: "16px", fontWeight: "500" }}>
+<BuyButton plan="developer" fallbackHref="mailto:hello@commuttr.co.za?subject=Commuttr%20API%3A%20Developer%20key" style={{ margin: "auto 8px 8px", padding: "18px", borderRadius: "999px", background: "#FF4A0A", color: "#FFFFFF", textAlign: "center", fontSize: "16px", fontWeight: "500" }}>
 Get a free key →
-</a>
+</BuyButton>
 </div>
 </>
 )}

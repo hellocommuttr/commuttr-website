@@ -8,3 +8,6 @@ export type BuyPlan = "developer" | PaidPlan
 
 /** Shown once, never stored by this site. */
 export type Keys = { plan: string; daily_credits: number; live_key: string; test_key: string; docs: string }
+
+/** A free sign-up waiting for the code emailed to prove the inbox. */
+export type Pending = { signup: string; email: string; expires_in_minutes: number }

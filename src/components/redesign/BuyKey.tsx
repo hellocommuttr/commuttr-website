@@ -1,10 +1,10 @@
-// Buying an API key from the pricing cards: a free Developer key on the spot, or a
-// Paystack checkout for Professional and Business. The keys themselves are shown once,
+// Buying an API key from the pricing cards: a free Developer key once a code emailed to the
+// buyer comes back, or a Paystack checkout for Professional and Business. The keys themselves are shown once,
 // by KeysPanel, and never stored by this site.
 import * as React from "react"
 import "./BuyKey.css"
 
-import { API_BASE, type BuyPlan, type Keys } from "./billing"
+import { API_BASE, type BuyPlan, type Keys, type Pending } from "./billing"
 
 type Offers = { payments_enabled: boolean; test_payments: boolean; plans: { plan: string; available: boolean }[] }
 
@@ -123,6 +123,8 @@ function BuyDialog({ plan, fallbackHref, onClose }: { plan: BuyPlan; fallbackHre
   const [busy, setBusy] = React.useState(false)
   const [error, setError] = React.useState<string | null>(null)
   const [keys, setKeys] = React.useState<Keys | null>(null)
+  const [pending, setPending] = React.useState<Pending | null>(null)
+  const [code, setCode] = React.useState("")
   const [cardsOff, setCardsOff] = React.useState(false)
   const [testPayments, setTestPayments] = React.useState(false)
   const dialog = React.useRef<HTMLDialogElement>(null)
@@ -143,7 +145,12 @@ function BuyDialog({ plan, fallbackHref, onClose }: { plan: BuyPlan; fallbackHre
     setError(null)
     try {
       if (plan === "developer") {
-        setKeys(await post<Keys>("/api/billing/developer", { name, email, company }))
+        const res = await post<Keys | Pending>("/api/billing/developer", { name, email, company })
+        if ("live_key" in res) setKeys(res)
+        else {
+          setPending(res)
+          setCode("")
+        }
       } else {
         const started = await post<{ authorization_url: string }>("/api/billing/checkout", { plan, name, email, company })
         window.location.assign(started.authorization_url)
@@ -153,6 +160,26 @@ function BuyDialog({ plan, fallbackHref, onClose }: { plan: BuyPlan; fallbackHre
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.")
     }
     setBusy(false)
+  }
+
+  const confirm = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!pending) return
+    setBusy(true)
+    setError(null)
+    try {
+      setKeys(await post<Keys>("/api/billing/developer/verify", { signup: pending.signup, code }))
+      setPending(null)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.")
+    }
+    setBusy(false)
+  }
+
+  const startAgain = () => {
+    setPending(null)
+    setCode("")
+    setError(null)
   }
 
   const paid = plan !== "developer"
@@ -171,13 +198,19 @@ function BuyDialog({ plan, fallbackHref, onClose }: { plan: BuyPlan; fallbackHre
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start", gap: "12px" }}>
           <div>
             <h2 id="buy-title" style={{ margin: "0", fontSize: "24px", letterSpacing: "-0.03em" }}>
-              {keys ? "Your keys" : paid ? `Get ${PLAN_NAMES[plan]}` : "Get a free Developer key"}
+              {keys ? "Your keys" : pending ? "Check your email" : paid ? `Get ${PLAN_NAMES[plan]}` : "Get a free Developer key"}
             </h2>
             {!keys && (
               <p style={{ margin: "6px 0 0", fontSize: "15px", lineHeight: "1.5", color: muted }}>
-                {paid
-                  ? "You'll pay securely on Paystack, then come straight back to your keys. Cancel any time."
-                  : "50 credits a day and a test key for sample data. No card needed."}
+                {pending ? (
+                  <>
+                    We sent a 6-digit code to <strong style={{ color: ink, fontWeight: "500" }}>{pending.email}</strong>. It expires in {pending.expires_in_minutes} minutes.
+                  </>
+                ) : paid ? (
+                  "You'll pay securely on Paystack, then come straight back to your keys. Cancel any time."
+                ) : (
+                  "50 credits a day and a test key for sample data. No card needed. We'll email you a code to confirm your address."
+                )}
               </p>
             )}
           </div>
@@ -193,6 +226,42 @@ function BuyDialog({ plan, fallbackHref, onClose }: { plan: BuyPlan; fallbackHre
 
         {keys ? (
           <KeysPanel keys={keys} />
+        ) : pending ? (
+          <form onSubmit={confirm} style={{ display: "grid", gap: "12px" }}>
+            <label style={{ display: "grid", gap: "6px", fontSize: "14px", fontWeight: "500" }}>
+              Code from the email
+              <input
+                required
+                autoFocus
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                pattern="[0-9 ]{6,7}"
+                maxLength={7}
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+                style={{ ...field, fontSize: "22px", letterSpacing: "0.3em", textAlign: "center" }}
+              />
+            </label>
+            {error && (
+              <p role="alert" style={{ margin: "0", padding: "12px 14px", borderRadius: "12px", background: "#FFF1EA", color: "#8A2A00", fontSize: "14px", lineHeight: "1.5" }}>
+                {error}
+              </p>
+            )}
+            <button
+              type="submit"
+              disabled={busy}
+              style={{ marginTop: "4px", padding: "15px", borderRadius: "999px", border: "0", background: orange, color: "#FFFFFF", font: "inherit", fontSize: "15px", fontWeight: "500", cursor: busy ? "wait" : "pointer", opacity: busy ? 0.7 : 1 }}
+            >
+              {busy ? "One moment…" : "Show my keys"}
+            </button>
+            <p style={{ margin: "0", fontSize: "13px", lineHeight: "1.5", color: muted, textAlign: "center" }}>
+              No email? Check your spam folder, or{" "}
+              <button type="button" onClick={startAgain} style={{ padding: "0", border: "0", background: "none", color: "#B83300", font: "inherit", cursor: "pointer", textDecoration: "underline" }}>
+                start again
+              </button>
+              .
+            </p>
+          </form>
         ) : paid && cardsOff ? (
           <div style={{ display: "grid", gap: "14px" }}>
             <p style={{ margin: "0", fontSize: "15px", lineHeight: "1.55", color: muted }}>
@@ -231,7 +300,7 @@ function BuyDialog({ plan, fallbackHref, onClose }: { plan: BuyPlan; fallbackHre
               {busy ? "One moment…" : paid ? "Continue to payment" : "Get my key"}
             </button>
             <p style={{ margin: "0", fontSize: "13px", lineHeight: "1.5", color: muted, textAlign: "center" }}>
-              {paid ? `Billed monthly in rand by Paystack${testPayments ? " (test mode: use a Paystack test card)" : ""}. ` : ""}
+              {paid ? `Billed monthly in rand by Payb4 (Pty) Ltd, trading as Commuttr. Paid securely through Paystack${testPayments ? " (test mode: use a Paystack test card)" : ""}. ` : ""}
               See our{" "}
               <a href="/privacy" style={{ color: "#B83300" }}>
                 privacy policy
