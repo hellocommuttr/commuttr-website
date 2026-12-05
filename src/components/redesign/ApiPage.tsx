@@ -938,7 +938,7 @@ Metrorail, MyCiTi and Golden Arrow, plus reported taxi issues.
 South Africa · hello@commuttr.co.za
 </span>
 <span>
-© {YEAR} Commuttr. All rights reserved.
+© {YEAR} Payb4 (Pty) Ltd, trading as Commuttr · Reg. 2025/858120/07 · Cape Town
 </span>
 </div>
 </div>
