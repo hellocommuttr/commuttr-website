@@ -3,6 +3,7 @@ import { AlertCircle, CheckCircle2, Loader2, Mail, MapPin } from "lucide-react"
 
 import { SiteShell } from "@/components/redesign/SiteChrome"
 import { CONTACT } from "@/data/content"
+import { trackEvent } from "@/lib/analytics"
 
 const EMPTY = { name: "", email: "", org: "", message: "" }
 
@@ -82,6 +83,7 @@ export function PartnerPage() {
         }
         setForm(EMPTY)
         setStatus("sent")
+        trackEvent("partner_form_submit", { has_organisation: Boolean(organisation) })
         return
       }
 

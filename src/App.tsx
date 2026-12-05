@@ -6,6 +6,7 @@ import { DocsPage } from "@/components/redesign/DocsPage"
 import { PartnerPage } from "@/components/pages/PartnerPage"
 import { PrivacyPage } from "@/components/pages/PrivacyPage"
 import { setPageMeta } from "@/lib/seo"
+import { installClickTracking } from "@/lib/analytics"
 
 const HOME_META = {
   title: "Commuttr: Intelligent Journey Planning for South Africa",
@@ -88,6 +89,8 @@ export default function App() {
       page_title: document.title,
     })
   }, [path])
+
+  React.useEffect(() => installClickTracking(), [])
 
   // When arriving from another page on a link like /#faq, scroll to that
   // section once it has rendered.

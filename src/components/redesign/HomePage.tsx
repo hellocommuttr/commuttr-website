@@ -17,7 +17,7 @@ export function HomePage() {
 <SiteNav />
 {/* HERO: rounded dark stage */}
 <section id="top" style={{ padding: "0 16px" }}>
-<div style={{ position: "relative", maxWidth: "1408px", margin: "0 auto", borderRadius: "32px", overflow: "hidden", background: "radial-gradient(120% 80% at 50% 0%, #2A2522 0%, #161414 55%, #0E0D0D 100%)", color: "#FAF4EE", padding: "104px 24px 0", textAlign: "center" }} className="hero">
+<div style={{ position: "relative", maxWidth: "1408px", margin: "0 auto", borderRadius: "32px", overflow: "hidden", background: "radial-gradient(120% 80% at 50% 0%, #2A2522 0%, #161414 55%, #0E0D0D 100%)", color: "#FAF4EE", padding: "104px 24px 112px", textAlign: "center" }} className="hero">
 <svg aria-hidden="true" viewBox="0 0 1400 800" preserveAspectRatio="none" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", opacity: ".5" }}>
 <path d="M-20 620 C 240 560, 300 380, 520 360 S 860 420, 980 260 S 1260 120, 1420 160" fill="none" stroke="#FF4A0A" strokeWidth="2" strokeDasharray="2 10" strokeLinecap="round">
 
@@ -53,31 +53,6 @@ Try Commuttr{" "}
 See how it works
 </a>
 </div>
-<div className="hero-phones" style={{ display: "flex", justifyContent: "center", alignItems: "flex-end", gap: "28px", marginTop: "72px" }}>
-<div className="phone" style={{ width: "26%", maxWidth: "300px", marginBottom: "-110px" }}>
-<img src={screenHome} alt="Home screen: Where we commuting to, with recommended routes" />
-</div>
-<div className="phone" style={{ width: "22%", maxWidth: "250px", marginBottom: "-170px" }}>
-<img src={screenJourneys} alt="Journeys with a change, Metrorail to MyCiTi, with a Start journey button" />
-</div>
-</div>
-</div>
-<div className="strip" style={{ position: "relative", display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: "12px 36px", margin: "0 -24px", padding: "26px 24px", background: "linear-gradient(180deg, rgba(14,13,13,0), rgba(14,13,13,.92) 40%)", fontSize: "22px", fontWeight: "600", letterSpacing: "-0.03em", color: "rgba(250,244,238,.86)" }}>
-<span>
-Metrorail
-</span>
-<span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#FF4A0A" }}>
-
-</span>
-<span>
-MyCiTi
-</span>
-<span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#FF4A0A" }}>
-
-</span>
-<span>
-Golden Arrow
-</span>
 </div>
 </div>
 </section>
