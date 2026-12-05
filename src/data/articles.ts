@@ -28,9 +28,9 @@ export type Article = {
   body: Block[]
 }
 
+/** People named in structured data when an article mentions them. */
 export const FOUNDERS = {
-  ceo: { name: "Leseli Morakile", role: "Co-Founder and CEO" },
-  cto: { name: "Mukhethwa Ravele", role: "Co-Founder and Backend Engineering Lead" },
+  mukhethwa: { name: "Mukhethwa Ravele", role: "Co-Founder and Backend Engineering Lead" },
 } as const
 
 const ARTICLES: Article[] = [
@@ -112,15 +112,15 @@ const ARTICLES: Article[] = [
         type: "p",
         text: "The article looks at the gap Commuttr is built around. Every day, millions of South Africans rely on public transport, yet the information they need is scattered across operators, timetables, websites and services. It notes that Commuttr's platform is already open for public testing in Cape Town, with Golden Arrow, MyCiTi and Metrorail and more than 850 routes available for journey planning.",
       },
-      { type: "h2", text: "The founders building the journey" },
+      { type: "h2", text: "The team building the journey" },
       {
         type: "p",
-        text: "The feature introduces Commuttr's founders: **Leseli Morakile**, Co-Founder and CEO, who leads the company's vision, product direction, partnerships and growth, and **Mukhethwa Ravele**, Co-Founder and Backend Engineering Lead, who leads the backend systems and technical infrastructure that turn that vision into a scalable product.",
+        text: "The feature introduces the Commuttr team and the work behind the product, from the company's vision, partnerships and growth to the backend systems and technical infrastructure that turn that vision into a scalable product.",
       },
       {
         type: "quote",
         text: "We are building Commuttr for the journeys we take ourselves.",
-        cite: "Commuttr's founders, in Rizepreneur Edge",
+        cite: "The Commuttr team, in Rizepreneur Edge",
       },
       {
         type: "p",
@@ -133,24 +133,24 @@ const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: "commuttr-founders-on-938-tech-giants",
+    slug: "commuttr-team-on-938-tech-giants",
     date: "2026-10-27",
-    title: "Commuttr's founders featured on 938's Tech Giants segment",
+    title: "The Commuttr team featured on 938's Tech Giants segment",
     description:
-      "Leseli Morakile and Mukhethwa Ravele joined Kea Boya on Culture Capital for the Tech Giants segment, to talk about Commuttr and public transport in South Africa.",
+      "The Commuttr team joined Kea Boya on Culture Capital for the Tech Giants segment, to talk about Commuttr and public transport in South Africa.",
     image: "/blog/938-tech-giants.jpg",
-    imageAlt: "938 Culture Capital poster featuring Mukhethwa Ravele and Leseli Morakile, co-founders of Commuttr, for the Tech Giants segment at 11:35",
+    imageAlt: "938 Culture Capital poster for the Tech Giants segment with the Commuttr team at 11:35",
     imageCredit: "938",
     imageFocus: "50% 25%",
-    tags: ["Media", "Founders"],
+    tags: ["Media"],
     body: [
       {
         type: "p",
-        text: "On 27 October 2026, Commuttr's co-founders **Mukhethwa Ravele** and **Leseli Morakile** were featured on the **Tech Giants** segment of **Culture Capital with Kea Boya** on [938](https://938.co.za), at 11:35.",
+        text: "On 27 October 2026, the Commuttr team was featured on the **Tech Giants** segment of **Culture Capital with Kea Boya** on [938](https://938.co.za), at 11:35.",
       },
       {
         type: "p",
-        text: "Tech Giants spotlights the people building technology businesses in South Africa. The segment was a chance to share the story behind Commuttr with a broad audience: why two founders who rely on public transport set out to make it easier to plan, and what they are building.",
+        text: "Tech Giants spotlights the people building technology businesses in South Africa. The segment was a chance to share the story behind Commuttr with a broad audience: why a team that relies on public transport set out to make it easier to plan, and what they are building.",
       },
       { type: "h2", text: "The problem Commuttr is solving" },
       {
@@ -160,14 +160,6 @@ const ARTICLES: Article[] = [
       {
         type: "p",
         text: "Commuttr brings that information together. In Cape Town, commuters can plan a journey across Metrorail, MyCiTi and Golden Arrow, compare options, check departure times, see estimated fares and get disruption reports on the routes they use.",
-      },
-      { type: "h2", text: "About the founders" },
-      {
-        type: "ul",
-        items: [
-          "**Leseli Morakile**, Co-Founder and CEO, leads Commuttr's vision, product direction, partnerships and growth.",
-          "**Mukhethwa Ravele**, Co-Founder and Backend Engineering Lead, leads the backend systems and technical infrastructure behind the product.",
-        ],
       },
       {
         type: "p",
@@ -192,7 +184,7 @@ const ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "On 12 November 2026, FSAT Labs introduced Commuttr and its co-founders, **Mukhethwa Ravele** and **Leseli Morakile**, as part of the cohort. Commuttr joins 20 ventures selected from across the Western Cape, including DAS/Africa, GreenLeap, Powertime, CarbonLedger, GABA, ReSurfify, BAOM, Agririgo and Just Grow.",
+        text: "On 12 November 2026, FSAT Labs introduced Commuttr and the Commuttr team as part of the cohort. Commuttr joins 20 ventures selected from across the Western Cape, including DAS/Africa, GreenLeap, Powertime, CarbonLedger, GABA, ReSurfify, BAOM, Agririgo and Just Grow.",
       },
       { type: "h2", text: "Why a journey planner belongs in climate tech" },
       {

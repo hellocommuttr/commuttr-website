@@ -39,7 +39,7 @@ const ORGANIZATION = {
     "Commuttr is a South African public transport journey planner and disruption data company, starting in Cape Town with Metrorail, MyCiTi and Golden Arrow.",
   areaServed: "Cape Town, South Africa",
   sameAs: SOCIALS,
-  founder: [person(FOUNDERS.ceo), person(FOUNDERS.cto)],
+  founder: [person(FOUNDERS.mukhethwa)],
 }
 
 function structuredData(route: Route): object[] {

@@ -54,7 +54,7 @@ export const PAGES: Record<Exclude<PageKind, "article">, PageMeta> = {
   blog: {
     title: "Blog: News and Milestones | Commuttr",
     description:
-      "News from Commuttr and its founders Leseli Morakile and Mukhethwa Ravele: launches, TerraFoundry, AfricArena, media features and recognition.",
+      "News from the Commuttr team: launches, TerraFoundry, AfricArena, media features and recognition.",
     path: "/blog",
   },
 }
