@@ -168,6 +168,61 @@ const ARTICLES: Article[] = [
     ],
   },
   {
+    slug: "terrafoundry-founders-bootcamp-monkey-valley",
+    date: "2026-10-31",
+    title: "Commuttr at the TerraFoundry Cohort 2 founders bootcamp in Noordhoek",
+    description:
+      "The Commuttr team joined the 20 ventures of TerraFoundry Cohort 2 at Monkey Valley in Noordhoek for a weekend of sessions on growth, investment and pitching.",
+    image: "/blog/terrafoundry-bootcamp-monkey-valley.jpg",
+    imageAlt: "Founders from TerraFoundry Cohort 2 on a deck at Monkey Valley, Noordhoek, with the sea behind them and a TerraFoundry banner",
+    imageCredit: "French South African Tech Labs",
+    imageFocus: "50% 70%",
+    tags: ["Programmes", "TerraFoundry"],
+    body: [
+      {
+        type: "p",
+        text: "On 31 October and 1 November 2026, the Commuttr team joined the first **TerraFoundry Cohort 2 Founders Bootcamp** at **Monkey Valley in Noordhoek**, on the Cape Peninsula. The weekend brought together all 20 ventures in the cohort, run by [French South African Tech Labs](https://www.linkedin.com/company/frenchsouthafricantechlabs/) with AfricArena.",
+      },
+      {
+        type: "p",
+        text: "For two days, founders working on climate data, the circular economy, food, water, energy and mobility shared one room, one set of sessions and a lot of honest questions about building a business.",
+      },
+      { type: "h2", text: "Saturday: build the business" },
+      {
+        type: "p",
+        text: "The first day focused on growth. Sessions covered scaling through partnerships and channels, using AI for outbound sales, and building a team and finding talent at an early stage. The day closed with a first look at the anatomy of a pitch, a sunset walk on the beach and a founders dinner.",
+      },
+      { type: "h2", text: "Sunday: get investor ready" },
+      {
+        type: "p",
+        text: "The second day turned to investment: telling a clear story as a climate tech founder, what investors look for, valuations and data rooms, and a pitch dry run where every venture practised in front of its peers. It ended with the road ahead to the cohort's Demo Day in November.",
+      },
+      { type: "h2", text: "Who was in the room" },
+      {
+        type: "p",
+        text: "The cohort was grouped into four circles. Commuttr sat in the **water and mobility** circle as the cohort's green mobility venture, building journey planning that makes public transport the easier choice in Cape Town.",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Climate data and ESG:** Prim-U (Sustivate), CarbonLedger AI, GreenLeap, NES Consult & Associates and DAS/Africa.",
+          "**Circular economy:** Plant the Seed, Holistic Smart Solutions (Pickio), Limrod Environmental, ReSurfify and BAOM Eco Solutions.",
+          "**Consumer and food:** Earthleaf Group, Just Grow with Onie, Eggxellent Yolks, Agririgo and Feeding Africa Aqua Farming.",
+          "**Water and mobility:** Commuttr, GABA Water (Andulusia Environmental Intelligence), Suntribe, Bokamoso Tech and Powertime.",
+        ],
+      },
+      { type: "h2", text: "What we took away" },
+      {
+        type: "p",
+        text: "The weekend's rules were simple: be in the room, take notes, ask everything, and sit with someone new at every meal. Every session fed into the pitch we would give at Demo Day, and the conversations between sessions were as useful as the sessions themselves.",
+      },
+      {
+        type: "p",
+        text: "Thank you to French South African Tech Labs, AfricArena and every speaker who gave their weekend to the cohort, and to the founders we now count as peers.",
+      },
+    ],
+  },
+  {
     slug: "commuttr-joins-terrafoundry-cohort-2",
     date: "2026-11-12",
     title: "Commuttr selected for TerraFoundry Cohort 2 by French South African Tech Labs",
