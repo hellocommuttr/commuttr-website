@@ -1,7 +1,6 @@
 import * as React from "react"
-import { ArrowLeft, ShieldCheck } from "lucide-react"
 
-import { Container } from "@/components/Container"
+import { SiteShell } from "@/components/redesign/SiteChrome"
 import { CONTACT } from "@/data/content"
 
 export function PrivacyPage() {
@@ -9,48 +8,28 @@ export function PrivacyPage() {
     window.scrollTo(0, 0)
   }, [])
 
-  const navigateHome = (e: React.MouseEvent) => {
-    e.preventDefault()
-    window.history.pushState({}, "", "/")
-    window.dispatchEvent(new Event("popstate"))
-  }
-
   return (
-    <div className="pt-24 pb-16 sm:pt-28 md:pt-36">
-      <Container>
-        {/* Back Link */}
-        <div className="mb-8">
-          <a
-            href="/"
-            onClick={navigateHome}
-            className="inline-flex items-center gap-2 text-sm font-medium text-mist transition-colors hover:text-white"
-          >
-            <ArrowLeft className="size-4 text-signal" /> Back to Commuttr Home
-          </a>
-        </div>
-
+    <SiteShell>
+      <div className="mx-auto max-w-[960px] px-4 pb-24 pt-6 md:pt-10">
         {/* Page Header */}
         <div className="max-w-3xl">
-          <div className="flex items-center gap-3">
-            <ShieldCheck className="size-5 text-signal" />
-            <span className="eyebrow text-mist">Legal & Privacy</span>
-          </div>
-          <h1 className="display mt-4 text-3xl font-bold text-white sm:text-4xl md:text-5xl">
+          <p className="text-[13px] font-medium tracking-[0.08em] text-[#B83300]">LEGAL AND PRIVACY</p>
+          <h1 className="j mt-3.5 text-[clamp(36px,4.4vw,56px)] leading-[1.06] tracking-[-0.045em]">
             Privacy Policy
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p className="mt-4 text-[17px] leading-[1.6] text-[#665F5C]">
             Protecting your personal information with clarity, transparency, and care.
           </p>
-          <p className="mt-3 text-xs font-medium text-mist">
+          <p className="mt-3 text-[13px] font-medium text-[#8A817D]">
             Last Updated: 30 September 2026
           </p>
         </div>
 
         {/* Policy Content */}
-        <div className="mt-12 max-w-4xl space-y-8 text-sm leading-relaxed text-muted-foreground">
+        <div className="mt-12 grid gap-4 text-[15.5px] leading-[1.7] text-[#3D3836]">
           {/* Section 1: Introduction */}
-          <section className="rounded-none border border-white/[0.08] bg-carbon p-6 md:p-8">
-            <h2 className="font-display text-lg font-bold text-white">
+          <section className="rounded-3xl bg-white p-7 md:p-9">
+            <h2 className="j text-[22px] tracking-[-0.025em]">
               1. Introduction
             </h2>
             <p className="mt-3">
@@ -59,17 +38,17 @@ export function PrivacyPage() {
           </section>
 
           {/* Section 2: Information We Collect */}
-          <section className="rounded-none border border-white/[0.08] bg-carbon p-6 md:p-8">
-            <h2 className="font-display text-lg font-bold text-white">
+          <section className="rounded-3xl bg-white p-7 md:p-9">
+            <h2 className="j text-[22px] tracking-[-0.025em]">
               2. Information We Collect
             </h2>
             <p className="mt-3">
               We collect personal information that you voluntarily submit to us when interacting with our website, specifically when you join our Waitlist or submit an enquiry through our Contact Us page.
             </p>
-            <p className="mt-3 font-semibold text-white">
+            <p className="mt-3 font-medium text-[#161414]">
               This information may include:
             </p>
-            <ul className="mt-2 space-y-2 list-disc pl-5 text-mist">
+            <ul className="mt-2 list-disc space-y-1.5 pl-5 marker:text-[#FF4A0A]">
               <li>Full name</li>
               <li>Email address</li>
               <li>Organisation or institution (optional)</li>
@@ -80,14 +59,14 @@ export function PrivacyPage() {
           </section>
 
           {/* Section 3: Why We Collect Your Information */}
-          <section className="rounded-none border border-white/[0.08] bg-carbon p-6 md:p-8">
-            <h2 className="font-display text-lg font-bold text-white">
+          <section className="rounded-3xl bg-white p-7 md:p-9">
+            <h2 className="j text-[22px] tracking-[-0.025em]">
               3. Why We Collect Your Information
             </h2>
             <p className="mt-3">
               The information we collect is used strictly for legitimate business and operational purposes to support our commuters and partners:
             </p>
-            <ul className="mt-2 space-y-2 list-disc pl-5 text-mist">
+            <ul className="mt-2 list-disc space-y-1.5 pl-5 marker:text-[#FF4A0A]">
               <li>Responding to user enquiries, feedback, and support requests</li>
               <li>Managing and administering the Commuttr early-access waitlist</li>
               <li>Sharing product updates, feature announcements, and news</li>
@@ -98,8 +77,8 @@ export function PrivacyPage() {
           </section>
 
           {/* Section 4: How We Store Information */}
-          <section className="rounded-none border border-white/[0.08] bg-carbon p-6 md:p-8">
-            <h2 className="font-display text-lg font-bold text-white">
+          <section className="rounded-3xl bg-white p-7 md:p-9">
+            <h2 className="j text-[22px] tracking-[-0.025em]">
               4. How We Store Information
             </h2>
             <p className="mt-3">
@@ -108,47 +87,47 @@ export function PrivacyPage() {
           </section>
 
           {/* Section 5: Sharing Information */}
-          <section className="rounded-none border border-white/[0.08] bg-carbon p-6 md:p-8">
-            <h2 className="font-display text-lg font-bold text-white">
+          <section className="rounded-3xl bg-white p-7 md:p-9">
+            <h2 className="j text-[22px] tracking-[-0.025em]">
               5. Sharing Information
             </h2>
             <p className="mt-3">
               Commuttr does not sell, rent, trade, or monetize your personal information to any third parties. We will only share information where necessary to operate our services (such as verified cloud platform providers, and the providers named in sections 6 to 8) or where explicitly required by law, regulation, or legal process.
             </p>
             <p className="mt-3">
-              We do publish and sell <span className="text-white">aggregate counts and patterns</span> drawn from journey searches in the app: which trips, places and routes are searched, at what times, and where people look for a service that does not exist. These go to transport operators, the City of Cape Town and researchers, so that planning reflects what commuters actually look for. What is sold is always counts, never you: it carries no name, number, email, account or IP address, and it is grouped before it leaves us so that no row describes one person or one phone.
+              We do publish and sell <span className="font-medium text-[#161414]">aggregate counts and patterns</span> drawn from journey searches in the app: which trips, places and routes are searched, at what times, and where people look for a service that does not exist. These go to transport operators, the City of Cape Town and researchers, so that planning reflects what commuters actually look for. What is sold is always counts, never you: it carries no name, number, email, account or IP address, and it is grouped before it leaves us so that no row describes one person or one phone.
             </p>
           </section>
 
           {/* Section 5b: The app */}
-          <section className="rounded-none border border-white/[0.08] bg-carbon p-6 md:p-8">
-            <h2 className="font-display text-lg font-bold text-white">
+          <section className="rounded-3xl bg-white p-7 md:p-9">
+            <h2 className="j text-[22px] tracking-[-0.025em]">
               6. The Commuttr App
             </h2>
             <p className="mt-3">
               The app has no accounts and asks for no name, email or phone number. It processes only what it needs to answer a journey:
             </p>
-            <ul className="mt-2 space-y-2 list-disc pl-5 text-mist">
+            <ul className="mt-2 list-disc space-y-1.5 pl-5 marker:text-[#FF4A0A]">
               <li>The stops or map points you plan between, and the travel date and time</li>
               <li>The text you type to find a place by name</li>
               <li>Server logs of the requests our API receives, including your IP address</li>
               <li>An identifier the app creates on first launch, so that ten searches from one phone are not counted as ten people. It is a random value, not a device identifier, and it is not linked to you</li>
             </ul>
             <p className="mt-3">
-              Your location is used only when you tap &ldquo;Use my location&rdquo; or &ldquo;Nearby stops&rdquo;, and only with your permission. A point sent to plan a trip is stored only <span className="text-white">rounded to about 500 metres</span>, never exactly. Your profile details, planner, favourites, recent searches, settings and saved timetables stay on your device and are never uploaded.
+              Your location is used only when you tap &ldquo;Use my location&rdquo; or &ldquo;Nearby stops&rdquo;, and only with your permission. A point sent to plan a trip is stored only <span className="font-medium text-[#161414]">rounded to about 500 metres</span>, never exactly. Your profile details, planner, favourites, recent searches, settings and saved timetables stay on your device and are never uploaded.
             </p>
             <p className="mt-3">
-              All of this can be switched off in the app under <span className="text-white">Profile &rarr; Preferences &rarr; Privacy</span>, which also forgets the identifier. That switch governs everything described in sections 6 and 7.
+              All of this can be switched off in the app under <span className="font-medium text-[#161414]">Profile &rarr; Preferences &rarr; Privacy</span>, which also forgets the identifier. That switch governs everything described in sections 6 and 7.
             </p>
           </section>
 
           {/* Section 5c: Analytics */}
-          <section className="rounded-none border border-white/[0.08] bg-carbon p-6 md:p-8">
-            <h2 className="font-display text-lg font-bold text-white">
+          <section className="rounded-3xl bg-white p-7 md:p-9">
+            <h2 className="j text-[22px] tracking-[-0.025em]">
               7. Analytics
             </h2>
             <p className="mt-3">
-              To understand how the app is used, meaning how many people open it, whether they return, which screens they use and where they give up, we use <span className="text-white">Google Analytics for Firebase</span>. This website uses <span className="text-white">Google Analytics</span> for the same reason.
+              To understand how the app is used, meaning how many people open it, whether they return, which screens they use and where they give up, we use <span className="font-medium text-[#161414]">Google Analytics for Firebase</span>. This website uses <span className="font-medium text-[#161414]">Google Analytics</span> for the same reason.
             </p>
             <p className="mt-3">
               It measures the app, not your journeys. Google is not sent where you are travelling, what you searched for, or your location. It creates an identifier for the installation, and processes this for us as our operator, on servers outside South Africa. We have turned off the setting that would allow this data to be used to target advertising.
@@ -156,12 +135,12 @@ export function PrivacyPage() {
           </section>
 
           {/* Section 5d: Advertising */}
-          <section className="rounded-none border border-white/[0.08] bg-carbon p-6 md:p-8">
-            <h2 className="font-display text-lg font-bold text-white">
+          <section className="rounded-3xl bg-white p-7 md:p-9">
+            <h2 className="j text-[22px] tracking-[-0.025em]">
               8. Advertising
             </h2>
             <p className="mt-3">
-              Commuttr is free to use, and the Android app is supported by advertising supplied by <span className="text-white">Google AdMob</span>. To serve and measure those ads, Google receives your device&rsquo;s advertising identifier and technical information such as device type, operating system and approximate location derived from your IP address.
+              Commuttr is free to use, and the Android app is supported by advertising supplied by <span className="font-medium text-[#161414]">Google AdMob</span>. To serve and measure those ads, Google receives your device&rsquo;s advertising identifier and technical information such as device type, operating system and approximate location derived from your IP address.
             </p>
             <p className="mt-3">
               Ads are not targeted using your journeys. What you search for, where you travel and the places you look up are not shared with Google or with any advertiser.
@@ -172,7 +151,7 @@ export function PrivacyPage() {
                 href="https://policies.google.com/technologies/partner-sites"
                 target="_blank"
                 rel="noreferrer"
-                className="text-signal underline-offset-4 hover:underline font-medium"
+                className="font-medium text-[#B83300] underline-offset-4 hover:underline"
               >
                 policies.google.com/technologies/partner-sites
               </a>
@@ -181,8 +160,8 @@ export function PrivacyPage() {
           </section>
 
           {/* Section 6: Marketing Communications */}
-          <section className="rounded-none border border-white/[0.08] bg-carbon p-6 md:p-8">
-            <h2 className="font-display text-lg font-bold text-white">
+          <section className="rounded-3xl bg-white p-7 md:p-9">
+            <h2 className="j text-[22px] tracking-[-0.025em]">
               9. Marketing &amp; Product Communications
             </h2>
             <p className="mt-3">
@@ -191,8 +170,8 @@ export function PrivacyPage() {
           </section>
 
           {/* Section 7: Data Security */}
-          <section className="rounded-none border border-white/[0.08] bg-carbon p-6 md:p-8">
-            <h2 className="font-display text-lg font-bold text-white">
+          <section className="rounded-3xl bg-white p-7 md:p-9">
+            <h2 className="j text-[22px] tracking-[-0.025em]">
               10. Data Security
             </h2>
             <p className="mt-3">
@@ -201,8 +180,8 @@ export function PrivacyPage() {
           </section>
 
           {/* Section 8: Your Rights */}
-          <section className="rounded-none border border-white/[0.08] bg-carbon p-6 md:p-8">
-            <h2 className="font-display text-lg font-bold text-white">
+          <section className="rounded-3xl bg-white p-7 md:p-9">
+            <h2 className="j text-[22px] tracking-[-0.025em]">
               11. Your Data Rights
             </h2>
             <p className="mt-3">
@@ -212,7 +191,7 @@ export function PrivacyPage() {
               To exercise any of these rights, please contact our team at:{" "}
               <a
                 href={`mailto:${CONTACT.email}`}
-                className="text-signal underline-offset-4 hover:underline font-medium"
+                className="font-medium text-[#B83300] underline-offset-4 hover:underline"
               >
                 {CONTACT.email}
               </a>
@@ -220,8 +199,8 @@ export function PrivacyPage() {
           </section>
 
           {/* Section 9: POPIA Compliance */}
-          <section className="rounded-none border border-white/[0.08] bg-carbon p-6 md:p-8">
-            <h2 className="font-display text-lg font-bold text-white">
+          <section className="rounded-3xl bg-white p-7 md:p-9">
+            <h2 className="j text-[22px] tracking-[-0.025em]">
               12. POPIA Compliance (South Africa)
             </h2>
             <p className="mt-3">
@@ -230,8 +209,8 @@ export function PrivacyPage() {
           </section>
 
           {/* Section 10: Changes to this Policy */}
-          <section className="rounded-none border border-white/[0.08] bg-carbon p-6 md:p-8">
-            <h2 className="font-display text-lg font-bold text-white">
+          <section className="rounded-3xl bg-white p-7 md:p-9">
+            <h2 className="j text-[22px] tracking-[-0.025em]">
               13. Changes to This Policy
             </h2>
             <p className="mt-3">
@@ -239,7 +218,7 @@ export function PrivacyPage() {
             </p>
           </section>
         </div>
-      </Container>
-    </div>
+      </div>
+    </SiteShell>
   )
 }

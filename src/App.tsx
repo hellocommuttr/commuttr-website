@@ -1,12 +1,10 @@
 import * as React from "react"
 
-import { Nav } from "@/components/sections/Nav"
 import { HomePage } from "@/components/redesign/HomePage"
 import { ApiPage } from "@/components/redesign/ApiPage"
 import { DocsPage } from "@/components/redesign/DocsPage"
 import { PartnerPage } from "@/components/pages/PartnerPage"
 import { PrivacyPage } from "@/components/pages/PrivacyPage"
-import { Footer } from "@/components/sections/Footer"
 import { setPageMeta } from "@/lib/seo"
 
 const HOME_META = {
@@ -91,16 +89,26 @@ export default function App() {
     })
   }, [path])
 
-  // The redesigned pages bring their own navigation and footer.
+  // When arriving from another page on a link like /#faq, scroll to that
+  // section once it has rendered.
+  React.useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    if (!id) return
+    // Jump without smooth scrolling, and again once images have loaded and the
+    // layout has settled, so the section lands at the top of the screen.
+    const jump = () => document.getElementById(id)?.scrollIntoView({ behavior: "instant" })
+    const timer = window.setTimeout(jump, 50)
+    if (document.readyState !== "complete") window.addEventListener("load", jump, { once: true })
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener("load", jump)
+    }
+  }, [])
+
+  // Every page brings the shared navigation and footer itself.
   if (isApiPage) return <ApiPage />
   if (isDocsPage) return <DocsPage />
-  if (!isPartnerPage && !isPrivacyPage) return <HomePage />
-
-  return (
-    <div className="relative min-h-screen bg-ink">
-      <Nav />
-      <main>{isPartnerPage ? <PartnerPage /> : <PrivacyPage />}</main>
-      <Footer />
-    </div>
-  )
+  if (isPartnerPage) return <PartnerPage />
+  if (isPrivacyPage) return <PrivacyPage />
+  return <HomePage />
 }
