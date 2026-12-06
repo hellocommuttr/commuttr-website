@@ -194,6 +194,9 @@ GET /disruptions/nearby
 <a href="#ep-impact" className="mono">
 GET /commute-impact
 </a>
+<a href="#ep-sites" className="mono">
+POST /sites
+</a>
 <a href="#ep-webhooks" className="mono">
 POST /webhooks
 </a>
@@ -865,7 +868,7 @@ Enterprise keys still return the{" "}
 <code className="mono">
 x-ratelimit-*
 </code>
-{" "}headers, with a fair-use allowance set to fit your footprint. Prices exclude VAT. Annual contracts paid upfront save 10%.{" "}
+{" "}headers, with a fair-use allowance set to fit your footprint. No VAT is added. Annual contracts paid upfront save 10%.{" "}
 <a href="/api#pricing" className="link">
 Compare plans →
 </a>
@@ -1463,7 +1466,9 @@ GET
 </span>
 </div>
 <p>
-Which of your registered worker profiles are affected right now, and by how much. Business plan and above.
+Which of your registered worker profiles are affected right now, and by how much. Business plan and above. Register your workplaces and where their workers commute from with{" "}
+<a href="#ep-sites">POST /sites</a>
+{" "}first.
 </p>
 <div className="tbl">
 <table>
@@ -1508,6 +1513,187 @@ Request
 Response 200
 </div>
 <pre className="mono">{"{\n  \"affected_workers\": 23,\n  \"by_route\": [ { \"route\": \"Northern Line\", \"workers\": 23, \"expected_delay_min\": 40 } ]\n}"}</pre>
+</div>
+</article>
+<article id="ep-sites" className="ep">
+<div className="ep-head">
+<span className="badge post">
+POST
+</span>
+<span className="mono ep-path">
+/sites
+</span>
+<span className="ep-cost">
+0 credits
+</span>
+</div>
+<p>
+Register a workplace and where its workers commute from: your worker profiles. Commute impact counts the workers on every site you register. Business plan and above. Business covers up to 100 workers across all sites; Enterprise has no limit. A worker count is a head-count per area, never a person.
+</p>
+<div className="tbl">
+<table>
+<thead>
+<tr>
+<th>
+Parameter
+</th>
+<th>
+Type
+</th>
+<th>
+Description
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<code className="mono">
+name
+</code>
+</td>
+<td>
+string
+</td>
+<td>
+What your team calls the site, e.g. Bellville depot
+</td>
+</tr>
+<tr>
+<td>
+<code className="mono">
+lat, lon
+</code>
+</td>
+<td>
+number
+</td>
+<td>
+Where it is, in the Cape Town metro
+</td>
+</tr>
+<tr>
+<td>
+<code className="mono">
+radius_m
+</code>
+</td>
+<td>
+number
+</td>
+<td>
+Optional. 100 to 10,000; default 1,000
+</td>
+</tr>
+<tr>
+<td>
+<code className="mono">
+catchments
+</code>
+</td>
+<td>
+array
+</td>
+<td>
+Where workers come from: <code className="mono">{"{ \"area_id\": 1959, \"workers\": 40 }"}</code>. Find area ids with GET /areas
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div className="code">
+<div className="code-label">
+Request
+</div>
+<pre className="mono">{"curl -X POST https://api.commuttr.co.za/v1/sites \\\n  -H \"Authorization: Bearer $COMMUTTR_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"name\": \"Bellville depot\", \"lat\": -33.902, \"lon\": 18.629,\n    \"catchments\": [ { \"area_id\": 1959, \"workers\": 40 } ]\n  }'"}</pre>
+</div>
+<div className="code">
+<div className="code-label">
+Response 200
+</div>
+<pre className="mono">{"{ \"site_id\": \"site_12\", \"name\": \"Bellville depot\", \"workers\": 40,\n  \"catchments\": [ { \"area_id\": 1959, \"area_name\": \"Khayelitsha\", \"workers\": 40 } ], \"ready\": false }"}</pre>
+</div>
+<p>
+<code className="mono">ready</code> turns true within a minute, once we have worked out the routes between each area and the site. Going over your plan's workers answers 403 and saves nothing. The rest of the set, all at 0 credits:
+</p>
+<div className="tbl">
+<table>
+<thead>
+<tr>
+<th>
+Method
+</th>
+<th>
+Path
+</th>
+<th>
+What it does
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<code className="mono">
+GET
+</code>
+</td>
+<td>
+<code className="mono">
+/areas?q=khaye
+</code>
+</td>
+<td>
+Find area ids by name, at least 2 letters
+</td>
+</tr>
+<tr>
+<td>
+<code className="mono">
+GET
+</code>
+</td>
+<td>
+<code className="mono">
+/sites
+</code>
+</td>
+<td>
+Your sites, workers used and your plan's allowance
+</td>
+</tr>
+<tr>
+<td>
+<code className="mono">
+PUT
+</code>
+</td>
+<td>
+<code className="mono">
+{"/sites/{site_id}"}
+</code>
+</td>
+<td>
+Change a site; send only the fields that change
+</td>
+</tr>
+<tr>
+<td>
+<code className="mono">
+DELETE
+</code>
+</td>
+<td>
+<code className="mono">
+{"/sites/{site_id}"}
+</code>
+</td>
+<td>
+Remove a site. Always allowed, so you can get back under your plan
+</td>
+</tr>
+</tbody>
+</table>
 </div>
 </article>
 <article id="ep-webhooks" className="ep">
@@ -1742,6 +1928,17 @@ hello@commuttr.co.za
 </a>
 {" "}with your key prefix, never the full key, and the request that failed. Business and Enterprise customers get a reply within one working day.
 </p>
+<p>
+See or cancel your plan at{" "}
+<a className="link" href="/api/manage">
+commuttr.co.za/api/manage
+</a>
+, or from your server with <code>GET /api/billing/subscription</code> and <code>POST /api/billing/subscription/cancel</code> on <code>https://api.commuttr.co.za</code>, sending your live key as the bearer token. Use of the API is under the{" "}
+<a className="link" href="/api/terms">
+API terms
+</a>
+.
+</p>
 </section>
 </main>
 </div>
@@ -1760,6 +1957,11 @@ API packages and pricing
 <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "12px", marginTop: "32px", paddingTop: "20px", borderTop: "1px solid #E8DFD6", fontSize: "13px", color: "#665F5C" }}>
 <span>
 South Africa · hello@commuttr.co.za
+</span>
+<span style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
+<a href="/api/terms">API terms</a>
+<a href="/api/manage">Manage or cancel your plan</a>
+<a href="/privacy">Privacy policy</a>
 </span>
 <span>
 © {YEAR} Payb4 (Pty) Ltd, trading as Commuttr · Reg. 2025/858120/07 · Cape Town

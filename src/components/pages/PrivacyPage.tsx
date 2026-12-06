@@ -21,7 +21,7 @@ export function PrivacyPage() {
             Protecting your personal information with clarity, transparency, and care.
           </p>
           <p className="mt-3 text-[13px] font-medium text-[#8A817D]">
-            Last Updated: 30 September 2026
+            Last Updated: 6 December 2026
           </p>
         </div>
 
@@ -208,10 +208,28 @@ export function PrivacyPage() {
             </p>
           </section>
 
+          {/* Section 13: API customers */}
+          <section id="api" className="rounded-3xl bg-white p-7 md:p-9">
+            <h2 className="j text-[22px] tracking-[-0.025em]">
+              13. Commuttr API Customers
+            </h2>
+            <p className="mt-3">
+              If you sign up for the Commuttr API, we keep: your name, email address and company; the webhook URLs, sites and per-area worker head-counts you give us; your keys in hashed form only; how many credits you use each day; the version of the{" "}
+              <a href="/api/terms" className="text-[#B83300] underline">API terms</a>{" "}
+              you accepted and when; and, for paid plans, your Paystack customer and subscription references. We never see or keep your card details.
+            </p>
+            <p className="mt-3">
+              To enforce the API terms, we keep a one-way hashed record of the network prefix (not your full IP address) each key is used from, for 30 days. Sign-up network addresses are kept for two days to stop abuse of the free plan.
+            </p>
+            <p className="mt-3">
+              Paystack processes payments and Resend sends our emails, each under their own privacy terms. We use this information only to run, bill and protect the API, and delete your account details when you ask us to close your account, except what the law requires us to keep, such as payment records.
+            </p>
+          </section>
+
           {/* Section 10: Changes to this Policy */}
           <section className="rounded-3xl bg-white p-7 md:p-9">
             <h2 className="j text-[22px] tracking-[-0.025em]">
-              13. Changes to This Policy
+              14. Changes to This Policy
             </h2>
             <p className="mt-3">
               We may update this Privacy Policy from time to time as Commuttr grows and introduces new features. Any updates will be published directly on this page with a revised &ldquo;Last Updated&rdquo; date at the top of the policy.

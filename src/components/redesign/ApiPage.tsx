@@ -286,7 +286,7 @@ API PACKAGES
 Start free. Scale as your workforce grows.
 </h2>
 <p style={{ maxWidth: "640px", margin: "16px auto 0", fontSize: "17px", lineHeight: "1.55", color: "#665F5C" }}>
-Every package includes webhooks and REST access. Credits reset daily at 00:00 SAST. Prices in rand, billed monthly, excluding VAT.
+Every package includes webhooks and REST access. Credits reset daily at 00:00 SAST. Prices in rand, billed monthly. No VAT is added. Cancel any time.
 </p>
 </div>
 <div style={{ maxWidth: "1320px", margin: "48px auto 0", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(270px, 100%), 1fr))", gap: "16px", alignItems: "stretch" }}>
@@ -936,6 +936,11 @@ Metrorail, MyCiTi and Golden Arrow, plus reported taxi issues.
 <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "12px", marginTop: "32px", paddingTop: "20px", borderTop: "1px solid #E8DFD6", fontSize: "13px", color: "#665F5C" }}>
 <span>
 South Africa · hello@commuttr.co.za
+</span>
+<span style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
+<a href="/api/terms">API terms</a>
+<a href="/api/manage">Manage or cancel your plan</a>
+<a href="/privacy">Privacy policy</a>
 </span>
 <span>
 © {YEAR} Payb4 (Pty) Ltd, trading as Commuttr · Reg. 2025/858120/07 · Cape Town

@@ -4,6 +4,9 @@ import { HomePage } from "@/components/redesign/HomePage"
 import { ApiPage } from "@/components/redesign/ApiPage"
 import { DocsPage } from "@/components/redesign/DocsPage"
 import { WelcomePage } from "@/components/redesign/WelcomePage"
+import { ConfirmPage } from "@/components/redesign/ConfirmPage"
+import { ApiTermsPage } from "@/components/redesign/ApiTermsPage"
+import { ManagePlanPage } from "@/components/redesign/ManagePlanPage"
 import { PartnerPage } from "@/components/pages/PartnerPage"
 import { PrivacyPage } from "@/components/pages/PrivacyPage"
 import { BlogPage } from "@/components/pages/BlogPage"
@@ -65,6 +68,12 @@ export default function App() {
       return <DocsPage />
     case "welcome":
       return <WelcomePage />
+    case "confirm":
+      return <ConfirmPage />
+    case "terms":
+      return <ApiTermsPage />
+    case "manage":
+      return <ManagePlanPage />
     case "partner":
       return <PartnerPage />
     case "privacy":

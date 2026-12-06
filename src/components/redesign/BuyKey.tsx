@@ -12,6 +12,40 @@ const PLAN_NAMES: Record<BuyPlan, string> = { developer: "Developer", profession
 
 let offers: Promise<Offers | null> | null = null
 
+/**
+ * A free sign-up waiting for its code, kept for this tab only, so closing the dialog and
+ * opening it again goes back to the code box rather than sending a second code. Only the
+ * sign-up id and email are kept, never the code or a key.
+ */
+const PENDING_KEY = "commuttr.pending-signup"
+
+function savePending(p: Pending) {
+  try {
+    const until = Date.now() + p.expires_in_minutes * 60_000
+    window.sessionStorage.setItem(PENDING_KEY, JSON.stringify({ ...p, until }))
+  } catch {
+    // Private mode without storage: the email link still works.
+  }
+}
+
+function loadPending(): Pending | null {
+  try {
+    const saved = JSON.parse(window.sessionStorage.getItem(PENDING_KEY) ?? "null") as (Pending & { until: number }) | null
+    if (!saved || saved.until <= Date.now()) return null
+    return { ...saved, expires_in_minutes: Math.max(1, Math.ceil((saved.until - Date.now()) / 60_000)) }
+  } catch {
+    return null
+  }
+}
+
+export function clearPendingSignup() {
+  try {
+    window.sessionStorage.removeItem(PENDING_KEY)
+  } catch {
+    // nothing kept
+  }
+}
+
 /** Which plans can be bought by card right now; asked once per page load. */
 function loadOffers(): Promise<Offers | null> {
   offers ??= fetch(`${API_BASE}/api/billing/plans`)
@@ -120,10 +154,11 @@ function BuyDialog({ plan, fallbackHref, onClose }: { plan: BuyPlan; fallbackHre
   const [name, setName] = React.useState("")
   const [email, setEmail] = React.useState("")
   const [company, setCompany] = React.useState("")
+  const [agreed, setAgreed] = React.useState(false)
   const [busy, setBusy] = React.useState(false)
   const [error, setError] = React.useState<string | null>(null)
   const [keys, setKeys] = React.useState<Keys | null>(null)
-  const [pending, setPending] = React.useState<Pending | null>(null)
+  const [pending, setPending] = React.useState<Pending | null>(() => (plan === "developer" ? loadPending() : null))
   const [code, setCode] = React.useState("")
   const [cardsOff, setCardsOff] = React.useState(false)
   const [testPayments, setTestPayments] = React.useState(false)
@@ -145,14 +180,18 @@ function BuyDialog({ plan, fallbackHref, onClose }: { plan: BuyPlan; fallbackHre
     setError(null)
     try {
       if (plan === "developer") {
-        const res = await post<Keys | Pending>("/api/billing/developer", { name, email, company })
-        if ("live_key" in res) setKeys(res)
+        const res = await post<Keys | Pending>("/api/billing/developer", { name, email, company, accept_terms: agreed })
+        if ("live_key" in res) {
+          setKeys(res)
+          clearPendingSignup()
+        }
         else {
           setPending(res)
+          savePending(res)
           setCode("")
         }
       } else {
-        const started = await post<{ authorization_url: string }>("/api/billing/checkout", { plan, name, email, company })
+        const started = await post<{ authorization_url: string }>("/api/billing/checkout", { plan, name, email, company, accept_terms: agreed })
         window.location.assign(started.authorization_url)
         return
       }
@@ -170,6 +209,7 @@ function BuyDialog({ plan, fallbackHref, onClose }: { plan: BuyPlan; fallbackHre
     try {
       setKeys(await post<Keys>("/api/billing/developer/verify", { signup: pending.signup, code }))
       setPending(null)
+      clearPendingSignup()
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.")
     }
@@ -178,6 +218,7 @@ function BuyDialog({ plan, fallbackHref, onClose }: { plan: BuyPlan; fallbackHre
 
   const startAgain = () => {
     setPending(null)
+    clearPendingSignup()
     setCode("")
     setError(null)
   }
@@ -204,10 +245,16 @@ function BuyDialog({ plan, fallbackHref, onClose }: { plan: BuyPlan; fallbackHre
               <p style={{ margin: "6px 0 0", fontSize: "15px", lineHeight: "1.5", color: muted }}>
                 {pending ? (
                   <>
-                    We sent a 6-digit code to <strong style={{ color: ink, fontWeight: "500" }}>{pending.email}</strong>. It expires in {pending.expires_in_minutes} minutes.
+                    We sent a 6-digit code to <strong style={{ color: ink, fontWeight: "500" }}>{pending.email}</strong>. It expires in {pending.expires_in_minutes} minutes. If you close this, the link in the email brings you back.
                   </>
                 ) : paid ? (
-                  "You'll pay securely on Paystack, then come straight back to your keys. Cancel any time."
+                  <>
+                    You'll pay securely on Paystack, then come straight back to your keys. Cancel any time at{" "}
+                    <a href="/api/manage" style={{ color: "#B83300" }}>
+                      commuttr.co.za/api/manage
+                    </a>
+                    .
+                  </>
                 ) : (
                   "50 credits a day and a test key for sample data. No card needed. We'll email you a code to confirm your address."
                 )}
@@ -287,6 +334,22 @@ function BuyDialog({ plan, fallbackHref, onClose }: { plan: BuyPlan; fallbackHre
               </span>
               <input required={paid} maxLength={120} autoComplete="organization" value={company} onChange={(e) => setCompany(e.target.value)} style={field} />
             </label>
+            <label style={{ display: "flex", gap: "10px", alignItems: "flex-start", fontSize: "14px", lineHeight: "1.5", color: muted }}>
+              <input
+                required
+                type="checkbox"
+                checked={agreed}
+                onChange={(e) => setAgreed(e.target.checked)}
+                style={{ width: "18px", height: "18px", margin: "2px 0 0", flex: "0 0 auto", accentColor: orange }}
+              />
+              <span>
+                I agree to the{" "}
+                <a href="/api/terms" target="_blank" rel="noopener" style={{ color: "#B83300" }}>
+                  API terms
+                </a>
+                {paid ? ", including how my plan renews and how to cancel it" : ", including one free account per person"}.
+              </span>
+            </label>
             {error && (
               <p role="alert" style={{ margin: "0", padding: "12px 14px", borderRadius: "12px", background: "#FFF1EA", color: "#8A2A00", fontSize: "14px", lineHeight: "1.5" }}>
                 {error}
@@ -300,7 +363,7 @@ function BuyDialog({ plan, fallbackHref, onClose }: { plan: BuyPlan; fallbackHre
               {busy ? "One moment…" : paid ? "Continue to payment" : "Get my key"}
             </button>
             <p style={{ margin: "0", fontSize: "13px", lineHeight: "1.5", color: muted, textAlign: "center" }}>
-              {paid ? `Billed monthly in rand by Payb4 (Pty) Ltd, trading as Commuttr. Paid securely through Paystack${testPayments ? " (test mode: use a Paystack test card)" : ""}. ` : ""}
+              {paid ? `Billed monthly in rand by Payb4 (Pty) Ltd, trading as Commuttr. No VAT is added. Paid securely through Paystack${testPayments ? " (test mode: use a Paystack test card)" : ""}. ` : ""}
               See our{" "}
               <a href="/privacy" style={{ color: "#B83300" }}>
                 privacy policy

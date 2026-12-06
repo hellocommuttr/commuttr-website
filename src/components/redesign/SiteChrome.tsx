@@ -186,6 +186,9 @@ Contact
 <a href="/privacy">
 Privacy policy
 </a>
+<a href="/api/terms">
+API terms
+</a>
 </div>
 <div style={{ display: "grid", gap: "12px", alignContent: "start", fontSize: "14px", color: "#665F5C" }}>
 <p style={{ margin: "0 0 6px", paddingBottom: "12px", borderBottom: "1px solid #E8DFD6", fontSize: "15px", fontWeight: "600", color: "#161414" }}>
