@@ -783,7 +783,7 @@ Business
 1,000
 </td>
 <td>
-10 + 100 workers
+10, with 10 sites and 100 workers
 </td>
 <td>
 Internal
@@ -1528,7 +1528,7 @@ POST
 </span>
 </div>
 <p>
-Register a workplace and where its workers commute from: your worker profiles. Commute impact counts the workers on every site you register. Business plan and above. Business covers up to 100 workers across all sites; Enterprise has no limit. A worker count is a head-count per area, never a person.
+Register a workplace and where its workers commute from: your worker profiles. Commute impact counts the workers on every site you register. Business plan and above. Business covers up to 10 sites and 100 workers across them; Enterprise is priced by site and has no worker limit. A worker count is a head-count per area, never a person.
 </p>
 <div className="tbl">
 <table>

@@ -105,13 +105,16 @@ export function ApiTermsPage() {
                   <strong>Developer (free):</strong> personal and non-commercial projects. One free account per person.
                 </>,
                 <>
-                  <strong>Professional and Business:</strong> internal use by your organisation, such as staff
-                  alerts, HR and operations dashboards and internal planning tools. Showing Commuttr data to people
-                  outside your organisation is not included.
+                  <strong>Professional and Business:</strong> use inside your organisation, such as staff alerts, HR
+                  and operations dashboards and planning tools, within the package&rsquo;s limits (Business: up to
+                  10 sites and 100 workers). Internal use needs no approval. Showing Commuttr data to people outside
+                  your organisation is not included.
                 </>,
                 <>
-                  <strong>Enterprise:</strong> as agreed in writing. Showing Commuttr data to your customers, in a
-                  public app, or for resale needs our written approval on an Enterprise plan.
+                  <strong>Enterprise:</strong> for an organisation that needs more than Business allows, or wants us
+                  to set it up, on terms agreed in writing (sites, fair-use credits, set-up and support). Internal use
+                  needs no approval. Showing Commuttr data to people outside your organisation, such as customers or
+                  a public app, or reselling it, needs our written approval as part of an Enterprise agreement.
                 </>,
               ]}
             />

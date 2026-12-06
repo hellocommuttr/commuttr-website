@@ -422,7 +422,7 @@ R2,499
 
 </path>
 </svg>
-Up to 10 routes or hubs
+Up to 10 sites and 10 routes
 </li>
 <li style={{ display: "flex", gap: "10px" }}>
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF4A0A" strokeWidth="2.4" strokeLinecap="round" style={{ flex: "0 0 auto" }}>
@@ -430,7 +430,7 @@ Up to 10 routes or hubs
 
 </path>
 </svg>
-Up to 100 worker profiles
+Up to 100 workers across your sites
 </li>
 <li style={{ display: "flex", gap: "10px" }}>
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF4A0A" strokeWidth="2.4" strokeLinecap="round" style={{ flex: "0 0 auto" }}>
@@ -458,7 +458,7 @@ Get Business
 Enterprise
 </h3>
 <p style={{ margin: "0", color: "#665F5C", lineHeight: "1.5", fontSize: "15px" }}>
-One contract for your whole company, priced by site.
+For more than 100 workers or 10 sites, or no developers. One contract, priced by site.
 </p>
 <p className="j" style={{ margin: "6px 0 0", fontSize: "40px", fontWeight: "600", letterSpacing: "-0.045em" }}>
 R9,999
@@ -489,7 +489,7 @@ Extra sites from R150 each a month
 
 </path>
 </svg>
-Unlimited routes and worker profiles
+Unlimited workers and routes
 </li>
 <li style={{ display: "flex", gap: "10px" }}>
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF4A0A" strokeWidth="2.4" strokeLinecap="round" style={{ flex: "0 0 auto" }}>
@@ -513,7 +513,15 @@ Customer-facing use on approval
 
 </path>
 </svg>
-Priority support and onboarding
+Set up for you, with a dashboard: no code needed
+</li>
+<li style={{ display: "flex", gap: "10px" }}>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF4A0A" strokeWidth="2.4" strokeLinecap="round" style={{ flex: "0 0 auto" }}>
+<path d="M5 12l5 5 9-10">
+
+</path>
+</svg>
+Priority support
 </li>
 </ul>
 <a href="mailto:hello@commuttr.co.za?subject=Commuttr%20API%3A%20Enterprise" style={{ marginTop: "auto", padding: "14px", borderRadius: "999px", background: "#161414", color: "#FFFFFF", textAlign: "center", fontSize: "15px", fontWeight: "500" }}>
@@ -757,7 +765,7 @@ Know what each package lets you do
 Internal business use
 </h3>
 <p style={{ margin: "0", color: "#665F5C", lineHeight: "1.55" }}>
-Professional and Business keys cover staff alerts, HR and operations dashboards, and internal planning tools.
+Every paid package covers use inside your organisation: staff alerts, HR and operations dashboards, and planning tools. No approval needed.
 </p>
 </div>
 <div className="card" style={{ padding: "28px", display: "flex", flexDirection: "column", gap: "10px" }}>
@@ -765,11 +773,19 @@ Professional and Business keys cover staff alerts, HR and operations dashboards,
 Customer-facing or resale
 </h3>
 <p style={{ margin: "0", color: "#665F5C", lineHeight: "1.55" }}>
-Showing Commuttr data to your customers, in public apps or for resale needs written approval on an Enterprise plan.
+Showing Commuttr data to people outside your organisation, such as customers or a public app, or reselling it, needs our written approval on an Enterprise plan.
 </p>
 <a href="mailto:hello@commuttr.co.za?subject=Commuttr%20API%3A%20Commercial%20approval" style={{ marginTop: "6px", fontSize: "15px", fontWeight: "500", color: "#B83300" }}>
 Request approval →
 </a>
+</div>
+<div className="card" style={{ padding: "28px", display: "flex", flexDirection: "column", gap: "10px" }}>
+<h3 style={{ fontSize: "20px", letterSpacing: "-0.02em" }}>
+Outgrown Business
+</h3>
+<p style={{ margin: "0", color: "#665F5C", lineHeight: "1.55" }}>
+Business covers up to 10 sites and 100 workers. For your whole workforce, or if you'd rather not build an integration, Enterprise covers every site and we set it up for you.
+</p>
 </div>
 <div className="card" style={{ padding: "28px", display: "flex", flexDirection: "column", gap: "10px" }}>
 <h3 style={{ fontSize: "20px", letterSpacing: "-0.02em" }}>
