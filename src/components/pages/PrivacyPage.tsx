@@ -222,6 +222,9 @@ export function PrivacyPage() {
               To enforce the API terms, we keep a one-way hashed record of the network prefix (not your full IP address) each key is used from, for 30 days. Sign-up network addresses are kept for two days to stop abuse of the free plan.
             </p>
             <p className="mt-3">
+              If you ask about Enterprise through the form on commuttr.co.za/api, we keep the name, company, email, phone, site and staff numbers and message you send, to reply to you and plan a pilot, and the network it came from for two days to stop abuse of the form.
+            </p>
+            <p className="mt-3">
               Paystack processes payments and Resend sends our emails, each under their own privacy terms. We use this information only to run, bill and protect the API, and delete your account details when you ask us to close your account, except what the law requires us to keep, such as payment records.
             </p>
           </section>

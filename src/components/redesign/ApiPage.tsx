@@ -3,6 +3,7 @@ import * as React from "react"
 import wordmarkDark from "@/assets/redesign/wordmark-dark.png"
 import "./ApiPage.css"
 import { BuyButton } from "./BuyKey"
+import { EnquiryButton } from "./EnterpriseEnquiry"
 
 // Evaluated when the page loads, so the footer always shows the current year.
 const YEAR = new Date().getFullYear()
@@ -524,9 +525,9 @@ Set up for you, with a dashboard: no code needed
 Priority support
 </li>
 </ul>
-<a href="mailto:hello@commuttr.co.za?subject=Commuttr%20API%3A%20Enterprise" style={{ marginTop: "auto", padding: "14px", borderRadius: "999px", background: "#161414", color: "#FFFFFF", textAlign: "center", fontSize: "15px", fontWeight: "500" }}>
+<EnquiryButton fallbackHref="mailto:hello@commuttr.co.za?subject=Commuttr%20API%3A%20Enterprise" style={{ marginTop: "auto", padding: "14px", borderRadius: "999px", background: "#161414", color: "#FFFFFF", textAlign: "center", fontSize: "15px", fontWeight: "500" }}>
 Talk to sales
-</a>
+</EnquiryButton>
 </div>
 </div>
 <div className="card" style={{ maxWidth: "1320px", margin: "16px auto 0", padding: "12px 0 28px", display: "flex", flexWrap: "wrap", gap: "8px 48px" }}>
@@ -775,9 +776,9 @@ Customer-facing or resale
 <p style={{ margin: "0", color: "#665F5C", lineHeight: "1.55" }}>
 Showing Commuttr data to people outside your organisation, such as customers or a public app, or reselling it, needs our written approval on an Enterprise plan.
 </p>
-<a href="mailto:hello@commuttr.co.za?subject=Commuttr%20API%3A%20Commercial%20approval" style={{ marginTop: "6px", fontSize: "15px", fontWeight: "500", color: "#B83300" }}>
+<EnquiryButton topic="approval" fallbackHref="mailto:hello@commuttr.co.za?subject=Commuttr%20API%3A%20Commercial%20approval" style={{ marginTop: "6px", fontSize: "15px", fontWeight: "500", color: "#B83300" }}>
 Request approval →
-</a>
+</EnquiryButton>
 </div>
 <div className="card" style={{ padding: "28px", display: "flex", flexDirection: "column", gap: "10px" }}>
 <h3 style={{ fontSize: "20px", letterSpacing: "-0.02em" }}>
